@@ -8,7 +8,7 @@ for l in L[3:]:
         continue
     secs[cur].append(l[4:])
 def short(s,n=95): return s if len(s)<=n else s[:n].rsplit(' ',1)[0]+'…'
-out=["Good morning,","","Here is this week's QA and compliance report for the South (Hall Close only for now), week of Monday 7 December 2026.","",
+out=["Good morning,","","Here is this week's QA and compliance report for the South (Hall Close only for now), week of " + L[0].split("week of ")[-1] + ".","",
 "SUMMARY","Hall Close: RED"]
 out+=["- "+x.strip() for x in L[1].split('·')]
 out.append("")
