@@ -65,3 +65,10 @@ Format: one section per decision. Status is `proposed`, `accepted`, `superseded 
 - **Consequences:** The preview has no real sign-in and holds data in the browser only, so it must never hold real names or resident data. Before go-live, choose with IT: Power Apps canvas app, or this page hosted in SharePoint with Microsoft sign-in (ELICITATION Q6). Flows must pass the same cases as `tests/qa.test.js`.
 - **Pilot home** changes from the Grange to Hall Close (Mark's email, 25 Nov 2026).
 
+## ADR-0011: The app is where staff enter data; Excel trackers are written automatically and read-only for most
+
+- **Status:** accepted by ZACK (8 Dec 2026, project thread).
+- **Decision:** Once a home moves onto the app, team leaders, deputies and service managers fill in checks and actions in the app only. A Power Automate flow (Excel Online (Business), a standard connector) writes each submission into the matching row of that home's Excel tracker on SharePoint within a few minutes. The Excel files become read-only copies for most people; only a few named people can edit them (who: ELICITATION Q12). Homes not yet moved over keep filling in Excel, and the app reads from it (as the preview does for Hall Close).
+- **Why:** One place to enter each thing, nothing typed twice, and Hamida and others who like Excel still see current data. Two-way sync (editing both at once) risks overwrites, loops and "which one is right?" arguments.
+- **Consequences:** Each tracker must be a proper Excel table with fixed column names; renaming columns or moving sheets breaks the flow. Edits made directly in Excel by the permitted editors do not flow back into the app unless we build that later; until then the app is the record. The Claude preview cannot write to SharePoint; this only exists in the Power Platform build (ADR-0002).
+
