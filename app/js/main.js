@@ -73,4 +73,4 @@ function render(){
 window.addEventListener("hashchange", () => { parseHash(); if (route.view !== "check") S.ui = null; render(); });
 document.getElementById("menu").addEventListener("click", () => document.querySelector(".app").classList.toggle("open"));
 document.querySelector(".app").addEventListener("click", e => { const app = document.querySelector(".app"); if (app.classList.contains("open") && !e.target.closest(".rail") && !e.target.closest("#menu")) app.classList.remove("open"); });
-applyTheme(); load(); parseHash(); render();
+applyTheme(); load(); parseHash(); render(); startSync();

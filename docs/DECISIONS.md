@@ -72,3 +72,10 @@ Format: one section per decision. Status is `proposed`, `accepted`, `superseded 
 - **Why:** One place to enter each thing, nothing typed twice, and Hamida and others who like Excel still see current data. Two-way sync (editing both at once) risks overwrites, loops and "which one is right?" arguments.
 - **Consequences:** Each tracker must be a proper Excel table with fixed column names; renaming columns or moving sheets breaks the flow. Edits made directly in Excel by the permitted editors do not flow back into the app unless we build that later; until then the app is the record. The Claude preview cannot write to SharePoint; this only exists in the Power Platform build (ADR-0002).
 
+
+## ADR-0012: Shared per-item database for app changes; app copy kept in ZACK's SharePoint folder
+
+- **Status:** accepted by ZACK (8 Dec 2026).
+- **Decision:** The QA app runs as a private Claude artifact (like the Operations app), shared by ZACK with named people. The trackers on SharePoint stay the source; every load rebuilds from them. What people change in the app is saved in the artifact's shared database as **one small document per item** (`edits/<collection>~<key>`, `app/js/sync.js`) and laid over the tracker data for every viewer. Read: anyone it is shared with; write: people given "interact" or above. A copy of each version plus a read-me goes to SharePoint `HeadOffice/Zakir/Esto Care QA App`, which only ZACK shares.
+- **Why:** SharePoint Online will not run a custom HTML/ASPX app in the browser (it downloads the file). Per-item documents avoid SharePoint list limits (5,000-item view threshold) and stop two people overwriting each other's whole data set.
+- **Consequences:** Without the database (file opened offline) the app works in that browser only. A properly hosted Microsoft sign-in version still needs IT (SPFx web part or Azure Static Web Apps), see ADR-0002/0010. After each change: rebuild, republish the artifact, and replace the SharePoint copy.

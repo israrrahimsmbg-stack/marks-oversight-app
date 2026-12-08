@@ -69,13 +69,12 @@ function lsGet(k){ try { return localStorage.getItem(k); } catch(e){ return null
 function lsSet(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){ return false; } }
 
 /* ---------- state ----------
-   Preview build: everything lives in this browser (localStorage), seeded with invented
-   sample data. The shapes match the SharePoint lists in docs/QA_APP.md, so the live
-   build swaps this store for SharePoint (Power Apps) without changing the screens. */
+   Built from the trackers (seed), with people's changes laid over it from the shared
+   database (sync.js). This browser keeps a copy so the app opens instantly. */
 let S = null;
 function load(){ const raw = lsGet(STORE_KEY); if (raw) try { S = JSON.parse(raw); if (S && S.v === 2) return; } catch(e){} S = seed(realToday()); save(); }
-function save(){ lsSet(STORE_KEY, JSON.stringify(Object.assign({}, S, { ui: undefined }))); }
-function resetDemo(){ S = seed(realToday()); save(); location.hash = "#/dashboard"; toast("Data reloaded"); render(); }
+function save(){ lsSet(STORE_KEY, JSON.stringify(Object.assign({}, S, { ui: undefined }))); if (typeof pushChanges === "function") pushChanges(); }
+function resetDemo(){ if (typeof SYNC !== "undefined" && SYNC.live){ location.reload(); return; } S = seed(realToday()); save(); location.hash = "#/dashboard"; toast("Data reloaded"); render(); }
 const today = () => S.session.today || realToday();
 const me = () => S.users[S.session.userId] || Object.values(S.users)[0];
 function logAct(text, extra){ S.activity.unshift(Object.assign({ at:new Date().toISOString(), by:me().id, text }, extra || {})); if (S.activity.length > 500) S.activity.length = 500; }

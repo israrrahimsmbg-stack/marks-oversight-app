@@ -38,7 +38,7 @@ const people = existsSync(peoplePath) ? JSON.parse(readFileSync(peoplePath, "utf
 // a new stamp whenever the real data changes, so browsers drop their old saved copy
 const dataStamp = createHash("sha1").update(JSON.stringify([homeData, people, read("config/homes.json")])).digest("hex").slice(0, 8);
 
-const appFiles = ["core.js", "seed.js", "model.js", "views.js", "homes.js", "admin.js", "main.js"];
+const appFiles = ["core.js", "sync.js", "seed.js", "model.js", "views.js", "homes.js", "admin.js", "main.js"];
 const bundle = [
   "/* Esto Care QA app. Built by app/build.mjs: edit app/js and src/, not this file. */",
   '"use strict";',
