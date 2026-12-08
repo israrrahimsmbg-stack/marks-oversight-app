@@ -147,7 +147,7 @@ ZACK asked for the preview to show **Hall Close only**, with real data, and then
 - Staff go in by role only (service manager, deputy, team leader), and residents by reference only (R01, R02), never names (CLAUDE.md rule 3).
 - To add a home: create its data file, set `enabled` to `true`, run `npm run build:app`.
 
-Status on 8 Dec 2026: Hall Close's data file is filled from its real trackers on SharePoint (finance, medication, IronOak H&S, infection control, certificates with FRA and legionella actions, the weekly fire log of 23 Nov, and the maintenance register), read by `scripts/import/hall_close.py`. Care records, occupancy, QA audit, spot checks, manager reports and supervision are still sample; the Overview banner lists them.
+Status on 8 Dec 2026: Hall Close's data file is filled from its real trackers on SharePoint (finance, medication, IronOak H&S, infection control, certificates with FRA and legionella actions, the weekly fire log of 23 Nov, and the maintenance register), read by `scripts/import/hall_close.py`. A second pass (same day) added care records, occupancy, QA audits, spot checks, manager reports and supervision, so no sample data is left for Hall Close.
 
 How the trackers were mapped (for Hamida to check):
 - Finance weekly: the 18 Met / Not met / N/A answers as recorded. Weeks with some answers missing show as not done (tracker: "Incomplete"). Week 4 was a blank upload.
@@ -155,4 +155,9 @@ How the trackers were mapped (for Hamida to check):
 - IronOak H&S: the tracker starts on 2 Nov 2026 (quarter week 5); weeks 1 to 4 show on hold. "Review" answers count as not met; the CO alarm question is unanswered every week.
 - Infection control: the October 2026 audit (86.7%) mapped by section onto the app's 9 questions.
 - Gas safety, EPC and fire risk assessment use the earlier expiry of the main house and the annexe.
+- Care records: "In Date" support plans use the 11 Nov QA audit date, because the tracker has no review date. "Needs Review" risk assessments show as not recorded. Care Act reviews use the occupancy tracker's last support review date.
+- Supervision: the staff tracker has no supervision or appraisal dates, so all 10 staff show "Not recorded".
+- Spot checks: last one on file is a night check on 23 Jan 2026. Manager reports: last one on file is May 2026. Neither has anything for Oct to Dec 2026.
+- Occupancy and maintenance updates are on hold in the trackers, so the app says so.
+- QA audits: October (13 Oct) and November (11 Nov) done, with their 82 actions; the December Christmas QA is in progress.
 - Actions keep their tracker references. Most have no owner or target date in the trackers, so the app shows "No owner" and "Deadline required".

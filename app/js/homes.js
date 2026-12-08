@@ -108,7 +108,7 @@ function fireTable(homeId, title, m){
     h("thead",null, h("tr",null, [perPerson ? "Resident ref" : null,"Item","Basis","Last done","Expires / due","Status",""].filter(Boolean).map(x => h("th",{text:x})))),
     h("tbody",null, rows.sort((a,b) => ["RED","NOT_RECORDED","AMBER","GREEN","NA"].indexOf(a.rag.status) - ["RED","NOT_RECORDED","AMBER","GREEN","NA"].indexOf(b.rag.status)).map(x => h("tr",null,
       perPerson ? h("td",{text: showRefs ? (x.ref || "Home") : "Hidden"}) : null,
-      h("td",null, h("b",{text:x.rule.label}), h("div",{class:"meta",text:x.rule.legal_ref})), h("td",null, basis(x.rule.basis)), h("td",{text:x.item.last_done ? dl(x.item.last_done, { year:"numeric" }) : "–"}), h("td",{text:x.rag.due ? dl(x.rag.due, { year:"numeric" }) : "–"}),
+      h("td",null, h("b",{text:x.rule.label}), h("div",{class:"meta",text:x.rule.legal_ref}), x.item.note ? h("div",{class:"meta",style:"font-style:italic",text:"Tracker: " + x.item.note}) : null), h("td",null, basis(x.rule.basis)), h("td",{text:x.item.last_done ? dl(x.item.last_done, { year:"numeric" }) : "–"}), h("td",{text:x.rag.due ? dl(x.rag.due, { year:"numeric" }) : "–"}),
       h("td",null, spill(RAGTXT[x.rag.status][0], RAGTXT[x.rag.status][1]), h("div",{class:"meta",text:x.rag.reason})),
       h("td",null, editable && x.rag.status !== "NA" ? h("button",{type:"button",class:"btn ghost sm",onclick:()=>recordFire(homeId, x.rule, x.key, x.ref),text:"Record"}) : null)))))),
     { raw:true, sub:(perPerson ? "One row per resident (references only, never names). " : "") + "Rated by the tested rules engine (config/rules.json). Every rule is UNVERIFIED until the compliance lead signs it off." });
@@ -172,7 +172,7 @@ function staffTable(homeId, title){
   if (!cap("personal") && !QA.atLeast(access("supervision_training", homeId), "view")) return card("Staff", empty("Hidden for your role.", "lock"));
   return card(title ? `${title}: supervision & training` : "Supervision & training", h("div",{class:"tw"}, h("table",{class:"t"},
     h("thead",null, h("tr",null, h("th",{text:"Staff ref"}), h("th",{text:"Role"}), h("th",{text:"Last supervision"}), tr.map(x => h("th",{text:x})))),
-    h("tbody",null, rows.map(s => { const iss = staffIssues(s, t); return h("tr",null, h("td",{text:s.ref}), h("td",{text:s.role}), h("td",null, dl(s.supervision), " ", iss.sup ? h("span",{class:"flag",text:"over 8 weeks"}) : null),
+    h("tbody",null, rows.map(s => { const iss = staffIssues(s, t); return h("tr",null, h("td",{text:s.ref}), h("td",{text:s.role}), h("td",null, s.supervision ? dl(s.supervision) : "Not recorded", " ", iss.sup ? h("span",{class:"flag",text: s.supervision ? "over 8 weeks" : "no date in tracker"}) : null),
       tr.map(x => h("td",null, s.training[x] < t ? h("span",{class:"flag",text:"Expired " + dl(s.training[x])}) : diffD(t, s.training[x]) <= 30 ? h("span",{class:"flag warn",text:"Due " + dl(s.training[x])}) : h("span",{class:"meta",text:dl(s.training[x], { year:"numeric" })})))); })))),
     { raw:true, sub:"Draft until Hamida's supervision and training trackers are finished. Supervision every 8 weeks and training renewal periods are UNVERIFIED Esto Care policy; Oliver McGowan training is a legal requirement (Health and Care Act 2022)." });
 }

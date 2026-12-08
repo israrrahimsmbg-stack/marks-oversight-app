@@ -210,6 +210,38 @@ function applyRealData(S, t){
       }
       tag("tracker checks");
     }
+    // modules whose trackers show nothing done this quarter: clear sample records, leave the checks not done
+    for (const [mk, reason] of Object.entries(real.no_records || {})) {
+      const m = MODS.find(x => x.key === mk); if (!m) continue;
+      for (const chk of QA.checksForModule(CFG, hm, m)) delete S.records[chk.id];
+      hm.data.notes = (hm.data.notes || []).concat(`${m.label}: ${reason}`); tag(m.label.toLowerCase());
+    }
+    // modules whose trackers keep no dated log: put their checks on hold with the reason
+    for (const [mk, reason] of Object.entries(real.on_hold_modules || {})) {
+      const m = MODS.find(x => x.key === mk); if (!m) continue;
+      for (const chk of QA.checksForModule(CFG, hm, m)) S.records[chk.id] = { onHold:{ reason, review:null }, answers:{}, real:true };
+    }
+    // care records per resident (support plan, risk assessments, reviews)
+    if (real.care_records && Object.keys(real.care_records).length) {
+      const pre = "HC";
+      const refs = Object.keys(real.care_records).map(r => `${pre}-${r}`);
+      for (const old of S.registers.residents[hm.id] || []) for (const k of Object.keys(S.registers.fire[hm.id])) if (k.endsWith("@" + old)) delete S.registers.fire[hm.id][k];
+      S.registers.residents[hm.id] = refs;
+      const careRules = RULES_CONFIG.rules.filter(r => r.category === "care_records");
+      for (const [r, items] of Object.entries(real.care_records)) for (const rule of careRules) {
+        const v = items[rule.key];
+        S.registers.fire[hm.id][`${rule.key}@${pre}-${r}`] = v ? { last_done:v.last_done || null, note:v.note || "", real:true } : { last_done:null, note:"Not in the trackers", real:true };
+      }
+      tag("care records");
+    }
+    if (Array.isArray(real.onboarding) && real.onboarding.length) {
+      S.registers.onboarding = S.registers.onboarding.filter(x => x.homeId !== hm.id).concat(real.onboarding.map(o => ({ id:uid(), homeId:hm.id, ref:`HC-${o.ref}`, moveIn:o.move_in, docs:o.docs, real:true })));
+      tag("occupancy");
+    }
+    if (Array.isArray(real.staff) && real.staff.length) {
+      S.registers.staff = S.registers.staff.filter(x => x.homeId !== hm.id).concat(real.staff.map(x => ({ id:uid(), homeId:hm.id, ref:`HC-${x.ref}`, role:x.role, supervision:x.supervision, training:x.training || {}, real:true })));
+      tag("supervision");
+    }
     // actions
     if (Array.isArray(real.actions) && real.actions.length) {
       for (const id of Object.keys(S.actions)) if (S.actions[id].homeId === hm.id) delete S.actions[id];
@@ -237,10 +269,11 @@ function applyRealData(S, t){
     // sample registers with invented resident or staff details would read as real next to real data: drop them
     if (hm.data.real.length) {
       S.registers.capacity = S.registers.capacity.filter(x => x.homeId !== hm.id);
-      S.registers.onboarding = S.registers.onboarding.filter(x => x.homeId !== hm.id);
-      S.registers.staff = S.registers.staff.filter(x => x.homeId !== hm.id);
+      if (!(real.onboarding || []).length) S.registers.onboarding = S.registers.onboarding.filter(x => x.homeId !== hm.id);
+      if (!(real.staff || []).length) S.registers.staff = S.registers.staff.filter(x => x.homeId !== hm.id);
     }
-    const realMods = new Set([...(real.checks || []).map(c => c.module), ...(real.actions || []).map(a => a.module), ...(real.maintenance || []).length ? ["maintenance"] : [], ...Object.keys(real.fire_and_certificates || {}).length ? ["fire_property"] : []]);
+    const realMods = new Set([...(real.checks || []).map(c => c.module), ...(real.actions || []).map(a => a.module), ...(real.maintenance || []).length ? ["maintenance"] : [], ...Object.keys(real.fire_and_certificates || {}).length ? ["fire_property"] : [],
+      ...Object.keys(real.no_records || {}), ...Object.keys(real.on_hold_modules || {}), ...Object.keys(real.care_records || {}).length ? ["care_records"] : [], ...(real.staff || []).length ? ["supervision_training"] : []]);
     hm.data.sampleModules = MODS.filter(m => hm.modules[m.key] && !realMods.has(m.key)).map(m => m.label);
     // tracker file paths
     for (const [mod, path] of Object.entries(real.trackers || {})) {

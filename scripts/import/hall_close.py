@@ -22,7 +22,8 @@ def anon(s):
   s=str(s)
   s=re.sub(r'\bMR\b','a resident',s)
   for k,v in REFS.items(): s=re.sub(r'\b'+k+r'\b',v,s)
-  s=re.sub(r'\b(Lisa Smith|Lisa|Sara|Sarah|Reece Tillson|Reece|Susana Yauvoli|Susana|Kerry Saxton|Sylvester|Max|Zo\w*)\b','staff',s)
+  s=re.sub(r'\bHamida\b','the compliance lead',s); s=re.sub(r'\bZara\b','the operations lead',s)
+  s=re.sub(r'\b(Lisa Smith|Bala|Jessica|Lisa|Sara|Sarah|Reece Tillson|Reece|Susana Yauvoli|Susana|Kerry Saxton|Kerry|Sylvester|Max|Zo\w*)\b','staff',s)
   s=re.sub(r'\s*broken by R\d\d','  broken',s)
   s=re.sub(r'undertaken by [A-Z][a-z]+ [A-Z][a-z]+ of','undertaken by',s)
   s=re.sub(r'^a resident ','A resident\'s ',s)
@@ -123,6 +124,41 @@ for sheet,first,label in [('FRA Actions','Action ID','Fire risk assessment 18 Au
     txt=anon(re.sub(r'^\[[^\]]*\]\s*','',str(r['Action / Required Work'])))
     own=str(r.get('Owner') or '')
     A('fire_property',r[first],label,txt[:220],txt if len(txt)>220 else '',r['Priority'],'service_manager' if 'manager' in own.lower() else None,d(r['Date Raised']),d(r.get('Target Completion')),status(r['Status']),'Tracker owner: '+own.strip())
+
+# ---- QA audits (monthly): October 13 Oct, November 11 Nov; December (Christmas QA) still in progress
+out['checks'].append({"module":"qa_audit","level":"monthly_simple","n":1,"submitted_on":"2026-10-13","by_role":"service_manager","answers":[],"blank":False,"note":"October QA audit by the compliance lead (13 Oct 2026)."})
+out['checks'].append({"module":"qa_audit","level":"monthly_simple","n":2,"submitted_on":"2026-11-11","by_role":"service_manager","answers":[],"blank":False,"note":"November QA and CQC readiness audit (11 Nov 2026): 161 checks; 11 Great, 51 Good, 45 Needs improvement, 2 Poor, 35 not yet reviewed."})
+for r in rows_with_header(wb('qa.xlsx')['Actions Required'],'Action ID'):
+  pass
+QA=wb('qa.xlsx')['Actions Required']; rows=list(QA.iter_rows(values_only=True))
+hi=[i for i,r in enumerate(rows) if r and r[0]=='Action ID'][0]; hdr=rows[hi]
+for r in rows[hi+1:]:
+  r=dict(zip(hdr,r))
+  if r.get('Service')!='Hall Close' or not r.get('Action Required'): continue
+  A('qa_audit','',('QA '+str(r['Audit Area'])),anon(r['Action Required'])[:200],'Latest update: '+anon(r.get('Evidence / Outcome'))[:300],r.get('Priority'),'service_manager',d(r.get('Date Identified')),d(r.get('Target Date')),status(r.get('Status')),'Tracker owner: '+str(r.get('Owner') or '').strip())
+# ---- modules whose trackers show nothing done this quarter, or that keep no dated log
+out['no_records']={"spot_checks":"Last spot check on file: night check, 23 Jan 2026. None in Oct to Dec 2026.","manager_report":"Last monthly manager report on file: May 2026 (sent 28 May). None for Oct to Dec 2026."}
+out['on_hold_modules']={"occupancy":"The occupancy tracker does not log when it is updated, so the twice-weekly updates cannot be checked yet.","maintenance":"The maintenance tracker does not log weekly updates (last saved 24 Nov 2026). Repairs are listed below."}
+# ---- residents, care records, onboarding (from the occupancy tracker and the 11 Nov QA file review)
+occ=[r for r in rows_with_header(wb('occ.xlsx')['Occupancy Tracker'],'Occupancy Ref') if str(r['Occupancy Ref']).startswith('OCC-')]
+room2ref={}; out['onboarding']=[]
+for i,r in enumerate(occ):
+  ref='R%02d'%(i+1); m=re.search(r'Room (\d+)',str(r['Room / Flat'])); room2ref[int(m.group(1))]=ref
+  out['onboarding'].append({"ref":ref,"move_in":d(r['Actual Move-In']),"docs":{"Care and support plan":r.get('Care Plan Received?')=='Yes',"Tenancy / licence signed":r.get('Agreement Signed?')=='Yes'},"status":r.get('Onboarding Status'),"sign_off":r.get('Management Sign-Off')})
+care={ref:{} for ref in room2ref.values()}
+for r in rows_with_header(wb('qa.xlsx')['PWS File Review'],'Person / Initials'):
+  ref=room2ref.get(r.get('Room / Flat'))
+  if not ref: continue
+  for col,key in [('Care / Support Plan','support_plan_review'),('Risk Assessments','risk_assessment_review')]:
+    v=(r.get(col) or '').strip()
+    if v=='In Date': care[ref][key]={"last_done":"2026-11-11","note":"Confirmed in date at the 11 Nov 2026 QA file review; the actual review date is not in the tracker."}
+    elif v: care[ref][key]={"last_done":None,"note":"QA file review 11 Nov 2026: "+v}
+for i,r in enumerate(occ):
+  ref='R%02d'%(i+1); v=d(r.get('Last Support Review Date'))
+  care[ref]['care_act_review']={"last_done":v,"note":"Occupancy tracker: last support review date"}
+out['care_records']=care
+# ---- staff: supervision and appraisal tracker (South, all services) lists 10 Hall Close staff with no dates entered
+out['staff']=[{"ref":"S%02d"%(i+1),"role":"Staff","supervision":None,"training":{}} for i in range(10)]
 # ---- maintenance
 for r in rows_with_header(wb('mnt.xlsx')['Maintenance Register'],'Reference'):
   if not str(r['Reference']).startswith('HC-'): continue

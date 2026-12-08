@@ -73,3 +73,7 @@ review_every_days: 7
 - Hamida's tracker set for one house (still finishing occupancy tracker).
 - Mark's QA documents (he said he'd send them; maybe over the weekend or Monday).
 - ZACK: confirm which Operations app repo is live (AS-02); answer hosting/sign-in questions.
+
+
+## 8 Dec 2026 (later): Hall Close fully real
+Care records, occupancy, QA audits, spot checks, manager reports and supervision now come from Hall Close's trackers too. The preview shows no sample data. Mapping notes in docs/QA_APP.md 9.1 for Hamida to check. Next: ZACK to review PR #4 and pick the next home.

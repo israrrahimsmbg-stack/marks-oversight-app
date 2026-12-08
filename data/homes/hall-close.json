@@ -497,6 +497,26 @@
    ],
    "blank": false,
    "note": "October 2026 IPC audit by the compliance lead: 86.7% (98 Yes of 113). Surface cleanliness below standard in communal areas, bathrooms, kitchen and bedrooms; deep clean and daily signed checks required. Mapped from the audit's sections onto the app's 9 questions."
+  },
+  {
+   "module": "qa_audit",
+   "level": "monthly_simple",
+   "n": 1,
+   "submitted_on": "2026-10-13",
+   "by_role": "service_manager",
+   "answers": [],
+   "blank": false,
+   "note": "October QA audit by the compliance lead (13 Oct 2026)."
+  },
+  {
+   "module": "qa_audit",
+   "level": "monthly_simple",
+   "n": 2,
+   "submitted_on": "2026-11-11",
+   "by_role": "service_manager",
+   "answers": [],
+   "blank": false,
+   "note": "November QA and CQC readiness audit (11 Nov 2026): 161 checks; 11 Great, 51 Good, 45 Needs improvement, 2 Poor, 35 not yet reviewed."
   }
  ],
  "actions": [
@@ -2333,6 +2353,1154 @@
    "status": "Not started",
    "next_step": "Tracker owner: Housing",
    "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Inspection & Governance",
+   "finding": "QA 1: Previous monitoring actions completed",
+   "action": "Latest update: October: Still needs to be finished.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Inspection & Governance",
+   "finding": "QA 3: Liability insurance certificate displayed and in date",
+   "action": "Latest update: October: Needs to be obtained. Email sent to the operations lead on 13/10/2026",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Inspection & Governance",
+   "finding": "QA 4: Complaints procedure displayed",
+   "action": "Latest update: October: Needs to be displayed.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Fire Safety",
+   "finding": "QA 11: Fire alarm maintenance/service certificate current",
+   "action": "Latest update: October: Booked in for 10th Nov 2026. the operations lead confirmed via email.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Fire Safety",
+   "finding": "QA 12: Fire officer recommendations/actions completed",
+   "action": "Latest update: October: Booked in for 10th Nov 2026. the operations lead confirmed via email.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Fire Safety",
+   "finding": "QA 15: Annual fire risk assessment current and recommendations actioned",
+   "action": "Latest update: October: RA is current but there are actions need to be completed",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Bedrooms",
+   "finding": "QA 29: No unacceptable odours; beds/toilets satisfactory",
+   "action": "Latest update: October: Toilet needs cleaning and toilet roll holder requires fixing.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Bedrooms",
+   "finding": "QA 31: Repairs/maintenance issues recorded and followed up",
+   "action": "Latest update: October: Few issues still need attention. Sofa in living room is broken. Leg is broken.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Lounges / Corridors",
+   "finding": "QA 32: Furniture supports interaction; decor/flooring/curtains satisfactory",
+   "action": "Latest update: October: Few issues still need attention. Sofa in living room is broken. Leg is broken.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Lounges / Corridors",
+   "finding": "QA 33: Chairs/upholstery satisfactory; areas clean and tidy",
+   "action": "Latest update: October: Few issues still need attention. Sofa in living room is broken. Leg is broken.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Lounges / Corridors",
+   "finding": "QA 34: Odour/ventilation satisfactory; maintenance issues recorded",
+   "action": "Latest update: October: Few maintenance issues still outstanding. Need attention.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "In progress",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Bathrooms / Toilets",
+   "finding": "QA 35: Decor, cleanliness and freshness satisfactory",
+   "action": "Latest update: October: Overall cleaning can improve. This will be discussed in staff meeting on 19/10/2026.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Bathrooms / Toilets",
+   "finding": "QA 36: No rust/damage; soap/paper towel dispensers available",
+   "action": "Latest update: October: Toilet needs cleaning and toilet roll holder requires fixing.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Bathrooms / Toilets",
+   "finding": "QA 37: Handwashing signage displayed; toiletries managed appropriately",
+   "action": "Latest update: October: Needs re organising.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Bathrooms / Toilets",
+   "finding": "QA 38: Repairs/maintenance issues recorded",
+   "action": "Latest update: October: Source: QA; evidence to be verified",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Dining Rooms",
+   "finding": "QA 39: Decor and environment suitable for people supported",
+   "action": "Latest update: October: Overall envionment is good, however the outstanding maintenance issues need to be addressed.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Dining Rooms",
+   "finding": "QA 40: Flooring/curtains/chairs/tables in good condition",
+   "action": "Latest update: October: Sofa's in living room need fixing.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Finances",
+   "finding": "QA 42: Finance sheets correctly completed and transactions double signed",
+   "action": "Latest update: October: In progress. staff/the compliance lead and staff has been working on these.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Finances",
+   "finding": "QA 43: Weekly and monthly finance audits completed",
+   "action": "Latest update: October: Monthly up to date, weekly still require completing. staff has been working on this.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "In progress",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Health & Safety",
+   "finding": "QA 47: All certificates current and satisfactory",
+   "action": "Latest update: October: Awaiting legionella report and fire assessment to take place on 10th November 2026.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Health & Safety",
+   "finding": "QA 48: Recommendations/actions identified and completed",
+   "action": "Latest update: October: Currently being worked on. Few issues still outstanding.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Staffing Requirements",
+   "finding": "QA 50: Staff interactions with people supported are appropriate",
+   "action": "Latest update: October: Staff meeting is being held on 19/10/26 to discuss this further.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Staff Training",
+   "finding": "QA 57: Mandatory and role-specific training compliant",
+   "action": "Latest update: October: Staff still outstanding training",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Supervision & Appraisal",
+   "finding": "QA 60: Appraisals up to date",
+   "action": "Latest update: October: Require updating",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Supervision & Appraisal",
+   "finding": "QA 61: Supervision/appraisal log and timetable maintained",
+   "action": "Latest update: October: Require updating only 3 member of staff outstanding",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Daily Shift Management",
+   "finding": "QA 62: Staff have read/signed care plans and risk assessments",
+   "action": "Latest update: October: This area requires improving. This will be discussed in staff meeting on 19/10/2026 and staff knowledge will be observed.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Daily Shift Management",
+   "finding": "QA 63: Staff knowledge aligns with care plans and routines",
+   "action": "Latest update: October: This area requires improving. This will be discussed in staff meeting on 19/10/2026 and staff knowledge will be observed.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Daily Shift Management",
+   "finding": "QA 66: Daily notes detailed and linked to care-plan objectives",
+   "action": "Latest update: October: Daily notes need improving. This is on the staff meeting agenda on 19/10/26.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Safeguarding",
+   "finding": "QA 72: Safeguarding referrals since last visit reviewed",
+   "action": "Latest update: October: This area needs more focus. staff to work with staff and ensure all areas related to safeguarding are completed and actioned accordingly.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Safeguarding",
+   "finding": "QA 73: Safeguarding/low-level concerns appropriately logged",
+   "action": "Latest update: October: This area needs more focus. staff to work with staff and ensure all areas related to safeguarding are completed and actioned accordingly.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Safeguarding",
+   "finding": "QA 74: Referrals correctly investigated and outcomes recorded",
+   "action": "Latest update: October: This area needs more focus. staff to work with staff and ensure all areas related to safeguarding are completed and actioned accordingly.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Monthly Audits",
+   "finding": "QA 76: Monthly audits completed to schedule",
+   "action": "Latest update: October: Requires improving as some audits are behind. staff and staff to work together to get all audits up to date.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Monthly Audits",
+   "finding": "QA 77: Audits accurate, complete and include analysis",
+   "action": "Latest update: October: Requires improving as some audits are behind. staff and staff to work together to get all audits up to date.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Management of Medicines",
+   "finding": "QA 79: Current resident photograph and staff signature list available",
+   "action": "Latest update: October: Folders have all a current picture but staff need to read and sign the care plans and risk assessments",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Management of Medicines",
+   "finding": "QA 80: Refusals documented/explained and followed up",
+   "action": "Latest update: October: Medication needs to be discussed with staff how to record refusal and social leave",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Management of Medicines",
+   "finding": "QA 84: Medication training/competency current and regular audits completed",
+   "action": "Latest update: October: All competency checks need to be completed again. staff and staff to complete these.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Nutrition / Infection Control",
+   "finding": "QA 88: COSHH file current",
+   "action": "Latest update: October: Needs to be put into place.",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Laundry",
+   "finding": "QA 89: Laundry environment satisfactory and COSHH file current",
+   "action": "Latest update: October: Laundry environment is fine, COSHH file needs to be put into place.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Incidents / Safeguarding",
+   "finding": "QA 90: Incidents completed fully and promptly",
+   "action": "Latest update: October: Requires attention due to back log. Ongoing Issues with a resident has caused backlog.",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Incidents / Safeguarding",
+   "finding": "QA 91: Incidents escalated appropriately to SW/safeguarding/CQC",
+   "action": "Latest update: October: Requires attention due to back log. Ongoing Issues with a resident has caused backlog.",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Incidents / Safeguarding",
+   "finding": "QA 92: Monthly incident analysis includes lessons learned",
+   "action": "Latest update: October: Requires attention due to back log. Ongoing Issues with a resident has caused backlog.",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Incidents / Safeguarding",
+   "finding": "QA 93: Safeguarding/CQC tracker in place and completed in full",
+   "action": "Latest update: October: Requires attention due to back log. Ongoing Issues with a resident has caused backlog.",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Incidents / Safeguarding",
+   "finding": "QA 94: Open safeguarding cases reviewed and actions current",
+   "action": "Latest update: October: Requires attention due to back log. Ongoing Issues with a resident has caused backlog.",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA SIP training follow-up",
+   "finding": "Reconcile outstanding Atlas and Social Care TV modules against current training matrix; allocate each remaining course, agree completion dates and verify certificates. SIP refs: 53, 54, 55, 56, 57, 58",
+   "action": "Latest update: October: SIP action review; verify status against live evidence.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA SIP cleaning / environment",
+   "finding": "Complete and verify SIP cleaning of rooms, doors, frames, windows and outstanding bedroom profiles. SIP refs: 10, 11, 52",
+   "action": "Latest update: October: SIP action review; verify status against live evidence.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA SIP medication governance",
+   "finding": "Close outstanding medication documentation, policies, controlled-drug records, home remedies and social-leave medication actions; evidence review. SIP refs: 28, 39, 72, 78, 83, 84, 85, 89",
+   "action": "Latest update: October: SIP action review; verify status against live evidence.",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA SIP health and safety",
+   "finding": "Review outstanding fire-bag, water/fridge temperatures, H&S recording, gas certification and fire forms; confirm current position. SIP refs: 20, 31, 32, 33, 34, 96, 98",
+   "action": "Latest update: October: SIP action review; verify status against live evidence.",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA SIP finance / benefits",
+   "finding": "Verify quarterly finance, outstanding benefits and finance-specific support-plan procedures, with documented ownership. SIP refs: 24, 28, 29, 37, 90",
+   "action": "Latest update: October: SIP action review; verify status against live evidence.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA SIP staff governance",
+   "finding": "Follow up policy read-and-sign, appraisals, on-call arrangements and staff actions; obtain evidence of completion. SIP refs: 12, 39, 44, 45, 46, 47, 48, 49, 50, 51, 67, 87, 88",
+   "action": "Latest update: October: SIP action review; verify status against live evidence.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA SIP support planning / wellbeing",
+   "finding": "Review remaining support planning, resident wellbeing, HAP and personal care actions. SIP refs: 74, 92, 99",
+   "action": "Latest update: October: SIP action review; verify status against live evidence.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA SIP maintenance / other",
+   "finding": "Review remaining SIP actions not covered elsewhere and evidence progress against original dates. SIP refs: 35, 76, 91, 94, 95, 102",
+   "action": "Latest update: October: SIP action review; verify status against live evidence.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-10-16",
+   "target": "2026-12-09",
+   "status": "Awaiting evidence",
+   "next_step": "Tracker owner: Service Manager / Deputy Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Inspection & Governance",
+   "finding": "November QA 1: Previous QA, CQC, commissioner, safeguarding and internal audit actions have been completed or are actively tracked with evidence.",
+   "action": "Latest update: Rated Needs Improvement; obtain supporting evidence.",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: Service Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Inspection & Governance",
+   "finding": "November QA 6: Complaints procedure is accessible to people supported, relatives/advocates and staff, including easy-read/accessible formats where needed.",
+   "action": "Latest update: staff Has it but need to print it",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: Service Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Inspection & Governance",
+   "finding": "November QA 7: Safeguarding information and contact routes are accessible and staff know how to use them.",
+   "action": "Latest update: staff Has it but need to print it",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: Service Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Inspection & Governance",
+   "finding": "November QA 8: Whistleblowing / Freedom to Speak Up information is accessible and staff know how to raise concerns externally if required.",
+   "action": "Latest update: Needs to be in the policy folder for the staff",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: Service Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Inspection & Governance",
+   "finding": "November QA 12: Policies are current, version-controlled, approved, accessible and staff can locate key policies.",
+   "action": "Latest update: Update the policy folder",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: Service Manager",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 17: PCS daily notes are detailed, factual, person-centred and demonstrate what support was offered/provided, the person's response and outcome.",
+   "action": "Latest update: The daily notes are really poor",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 18: PCS daily notes avoid repetitive or vague entries such as 'content', 'fine' or 'remains in room' without evidence/context.",
+   "action": "Latest update: The daily notes are really poor",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 19: PCS notes evidence independence, choice, consent/refusal, community access, health support, emotional wellbeing and meaningful activity where relevant.",
+   "action": "Latest update: The daily notes are really poor",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 20: Daily notes demonstrate escalation and follow-up when there is a health, behavioural, medication, safeguarding or environmental concern.",
+   "action": "Latest update: The daily notes are really poor",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 21: Handovers are completed every shift and identify health/behaviour changes, risks, incidents, appointments, medication issues and outstanding actions.",
+   "action": "Latest update: Rated Needs Improvement; obtain supporting evidence.",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 22: Handovers show continuity between shifts and previous outstanding actions are followed through.",
+   "action": "Latest update: Rated Needs Improvement; obtain supporting evidence.",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 23: Support/care plans are current, person-centred, outcome-focused and reflect the person's current needs, wishes, routines, communication and independence goals.",
+   "action": "Latest update: Only R06 and R04 are completed the rest need more details and depths",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 24: Care/support plans have review dates and evidence the person/representative was involved in review.",
+   "action": "Latest update: Only R06 and R04 are completed but not reviewed the rest need more details and depths",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 25: Risk assessments cover all known individual risks, are person-centred, scored consistently and include clear controls, responsible persons and review triggers.",
+   "action": "Latest update: The RA on the drive need review and reassessment",
+   "priority": "Urgent",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 26: Risk assessments have been updated after incidents, hospital admissions, changes in behaviour/health, medication changes or other significant events.",
+   "action": "Latest update: The RA on the drive need review and reassessment",
+   "priority": "Urgent",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 27: Positive Behaviour Support (PBS) plans are in place where needed and include triggers, early warning signs, proactive strategies, reactive strategies and post-incident learning.",
+   "action": "Latest update: No one has PBS in Hall close",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 28: Behaviour monitoring/ABC records are used where required and learning is reflected back into PBS/risk planning.",
+   "action": "Latest update: Rated Needs Improvement; obtain supporting evidence.",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 30: Health Action Plan (HAP) is current where appropriate and shows identified health needs, screening/checks, actions, owner and review.",
+   "action": "Latest update: Haps are not updated",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 34: Communication plan / communication passport is in place where needed and staff know the person's preferred communication method.",
+   "action": "Latest update: PWS do not have communication plan",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 35: Mental Capacity Assessments are decision-specific, current and completed where there is reason to doubt capacity.",
+   "action": "Latest update: There is no Mental capacity assessment",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 41: Current medication list on PCS matches MAR and prescribed medication records.",
+   "action": "Latest update: Medication need to be updated on the PCS",
+   "priority": "Urgent",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 42: Appointment records include date, purpose, outcome, professional advice, follow-up and evidence that actions were completed.",
+   "action": "Latest update: The appointments are not up to date",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 44: GP, dentist, optician, annual health checks, screening and specialist appointments are current and followed up as appropriate.",
+   "action": "Latest update: The appointments are not up to date",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 47: Personal emergency/crisis plan is available for mental-health deterioration or other foreseeable crises where applicable.",
+   "action": "Latest update: There are no personal crisis plan in place",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 48: Financial support plan and relevant capacity/best-interest documentation are current where staff support finances.",
+   "action": "Latest update: There is no financial plan for the PWS",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PCS & Person Documentation",
+   "finding": "November QA 52: People's goals/outcomes are reviewed and records demonstrate progress or changes to support.",
+   "action": "Latest update: Its not documented",
+   "priority": "Medium",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Safeguarding & Incidents",
+   "finding": "November QA 62: Risk assessments and care/PBS plans are reviewed after significant incidents.",
+   "action": "Latest update: This is not been done every time and needs to be improved",
+   "priority": "Urgent",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Resident feedback",
+   "finding": "Agree activity and community access plan; increase staff presence and practical support.",
+   "action": "Latest update: Person supported requested more activities, staff presence and help.",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Resident feedback",
+   "finding": "Review maintenance response times, cleaning and separate Wi-Fi request.",
+   "action": "Latest update: Person supported reported delays and cleaning others’ mess.",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA Resident feedback",
+   "finding": "Review individual support preferences, self-medication goals and formal feedback arrangements.",
+   "action": "Latest update: Person supported requested staff revisit file and reported no feedback request.",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
+  },
+  {
+   "module": "qa_audit",
+   "tracker_ref": "",
+   "source": "QA PWS File Review",
+   "finding": "Review risk assessments for five of six listed files; complete remaining file review fields.",
+   "action": "Latest update: Five entries marked Needs Review; remaining documentation fields mostly blank.",
+   "priority": "High",
+   "owner_role": "service_manager",
+   "identified": "2026-11-11",
+   "target": "2026-12-09",
+   "status": "Not started",
+   "next_step": "Tracker owner: DM",
+   "evidence": ""
   }
  ],
  "maintenance": [
@@ -2555,5 +3723,239 @@
   "maintenance": "South/CCC/Hall Close/Health & Safety Compliance Trackers/11. Fire Brigade Audit/Maintenance Tracker 2026/Esto_Care_Maintenance_2026_Hall_Close_Dashboard.xlsx",
   "fire_property": "South/CCC/Hall Close/Health & Safety Compliance Trackers/Hall_Close_Certification_FRA_Legionella_Separate_Sheets.xlsx",
   "infection_control": "HomesCentral/Audits/CCC/Hall Close/Audits 2026/Infection Control 2026/Hall_Close_Infection_Control_Audit_October_2026.docx"
- }
+ },
+ "no_records": {
+  "spot_checks": "Last spot check on file: night check, 23 Jan 2026. None in Oct to Dec 2026.",
+  "manager_report": "Last monthly manager report on file: May 2026 (sent 28 May). None for Oct to Dec 2026."
+ },
+ "on_hold_modules": {
+  "occupancy": "The occupancy tracker does not log when it is updated, so the twice-weekly updates cannot be checked yet.",
+  "maintenance": "The maintenance tracker does not log weekly updates (last saved 24 Nov 2026). Repairs are listed below."
+ },
+ "onboarding": [
+  {
+   "ref": "R01",
+   "move_in": "2025-09-29",
+   "docs": {
+    "Care and support plan": true,
+    "Tenancy / licence signed": true
+   },
+   "status": "In Progress",
+   "sign_off": "Pending"
+  },
+  {
+   "ref": "R02",
+   "move_in": "2025-06-04",
+   "docs": {
+    "Care and support plan": true,
+    "Tenancy / licence signed": true
+   },
+   "status": "In Progress",
+   "sign_off": "Pending"
+  },
+  {
+   "ref": "R03",
+   "move_in": "2024-11-26",
+   "docs": {
+    "Care and support plan": true,
+    "Tenancy / licence signed": true
+   },
+   "status": "In Progress",
+   "sign_off": "Pending"
+  },
+  {
+   "ref": "R04",
+   "move_in": "2026-05-21",
+   "docs": {
+    "Care and support plan": true,
+    "Tenancy / licence signed": false
+   },
+   "status": "In Progress",
+   "sign_off": "Pending"
+  },
+  {
+   "ref": "R05",
+   "move_in": "2025-04-09",
+   "docs": {
+    "Care and support plan": true,
+    "Tenancy / licence signed": true
+   },
+   "status": "In Progress",
+   "sign_off": "Pending"
+  },
+  {
+   "ref": "R06",
+   "move_in": "2024-10-28",
+   "docs": {
+    "Care and support plan": true,
+    "Tenancy / licence signed": true
+   },
+   "status": "In Progress",
+   "sign_off": "Pending"
+  },
+  {
+   "ref": "R07",
+   "move_in": "2025-08-13",
+   "docs": {
+    "Care and support plan": true,
+    "Tenancy / licence signed": true
+   },
+   "status": "In Progress",
+   "sign_off": "Pending"
+  }
+ ],
+ "care_records": {
+  "R01": {
+   "support_plan_review": {
+    "last_done": "2026-11-11",
+    "note": "Confirmed in date at the 11 Nov 2026 QA file review; the actual review date is not in the tracker."
+   },
+   "risk_assessment_review": {
+    "last_done": "2026-11-11",
+    "note": "Confirmed in date at the 11 Nov 2026 QA file review; the actual review date is not in the tracker."
+   },
+   "care_act_review": {
+    "last_done": null,
+    "note": "Occupancy tracker: last support review date"
+   }
+  },
+  "R02": {
+   "support_plan_review": {
+    "last_done": "2026-11-11",
+    "note": "Confirmed in date at the 11 Nov 2026 QA file review; the actual review date is not in the tracker."
+   },
+   "risk_assessment_review": {
+    "last_done": null,
+    "note": "QA file review 11 Nov 2026: Needs Review"
+   },
+   "care_act_review": {
+    "last_done": "2025-06-18",
+    "note": "Occupancy tracker: last support review date"
+   }
+  },
+  "R03": {
+   "support_plan_review": {
+    "last_done": "2026-11-11",
+    "note": "Confirmed in date at the 11 Nov 2026 QA file review; the actual review date is not in the tracker."
+   },
+   "risk_assessment_review": {
+    "last_done": null,
+    "note": "QA file review 11 Nov 2026: Needs Review"
+   },
+   "care_act_review": {
+    "last_done": null,
+    "note": "Occupancy tracker: last support review date"
+   }
+  },
+  "R04": {
+   "support_plan_review": {
+    "last_done": "2026-11-11",
+    "note": "Confirmed in date at the 11 Nov 2026 QA file review; the actual review date is not in the tracker."
+   },
+   "risk_assessment_review": {
+    "last_done": null,
+    "note": "QA file review 11 Nov 2026: Needs Review"
+   },
+   "care_act_review": {
+    "last_done": null,
+    "note": "Occupancy tracker: last support review date"
+   }
+  },
+  "R05": {
+   "support_plan_review": {
+    "last_done": "2026-11-11",
+    "note": "Confirmed in date at the 11 Nov 2026 QA file review; the actual review date is not in the tracker."
+   },
+   "risk_assessment_review": {
+    "last_done": null,
+    "note": "QA file review 11 Nov 2026: Needs Review"
+   },
+   "care_act_review": {
+    "last_done": "2025-07-08",
+    "note": "Occupancy tracker: last support review date"
+   }
+  },
+  "R06": {
+   "support_plan_review": {
+    "last_done": "2026-11-11",
+    "note": "Confirmed in date at the 11 Nov 2026 QA file review; the actual review date is not in the tracker."
+   },
+   "risk_assessment_review": {
+    "last_done": null,
+    "note": "QA file review 11 Nov 2026: Needs Review"
+   },
+   "care_act_review": {
+    "last_done": null,
+    "note": "Occupancy tracker: last support review date"
+   }
+  },
+  "R07": {
+   "care_act_review": {
+    "last_done": null,
+    "note": "Occupancy tracker: last support review date"
+   }
+  }
+ },
+ "staff": [
+  {
+   "ref": "S01",
+   "role": "Staff",
+   "supervision": null,
+   "training": {}
+  },
+  {
+   "ref": "S02",
+   "role": "Staff",
+   "supervision": null,
+   "training": {}
+  },
+  {
+   "ref": "S03",
+   "role": "Staff",
+   "supervision": null,
+   "training": {}
+  },
+  {
+   "ref": "S04",
+   "role": "Staff",
+   "supervision": null,
+   "training": {}
+  },
+  {
+   "ref": "S05",
+   "role": "Staff",
+   "supervision": null,
+   "training": {}
+  },
+  {
+   "ref": "S06",
+   "role": "Staff",
+   "supervision": null,
+   "training": {}
+  },
+  {
+   "ref": "S07",
+   "role": "Staff",
+   "supervision": null,
+   "training": {}
+  },
+  {
+   "ref": "S08",
+   "role": "Staff",
+   "supervision": null,
+   "training": {}
+  },
+  {
+   "ref": "S09",
+   "role": "Staff",
+   "supervision": null,
+   "training": {}
+  },
+  {
+   "ref": "S10",
+   "role": "Staff",
+   "supervision": null,
+   "training": {}
+  }
+ ]
 }
