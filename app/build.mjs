@@ -7,6 +7,7 @@
 // behaves exactly like the tested code (ADR-0008). Run: npm run build:app
 
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -34,6 +35,9 @@ for (const f of readdirSync(join(root, "data/homes")).filter(f => f.endsWith(".j
 const peoplePath = join(root, "data/live/people.json");
 const people = existsSync(peoplePath) ? JSON.parse(readFileSync(peoplePath, "utf8")) : null;
 
+// a new stamp whenever the real data changes, so browsers drop their old saved copy
+const dataStamp = createHash("sha1").update(JSON.stringify([homeData, people, read("config/homes.json")])).digest("hex").slice(0, 8);
+
 const appFiles = ["core.js", "seed.js", "model.js", "views.js", "homes.js", "admin.js", "main.js"];
 const bundle = [
   "/* Esto Care QA app. Built by app/build.mjs: edit app/js and src/, not this file. */",
@@ -44,6 +48,7 @@ const bundle = [
   `const HOMES_CONFIG = ${read("config/homes.json").trim()};`,
   `const HOME_DATA = ${JSON.stringify(homeData)};`,
   `const PEOPLE = ${JSON.stringify(people)};`,
+  `const DATA_STAMP = ${JSON.stringify(dataStamp)};`,
   engine,
   ...appFiles.map(f => `// ---- app/js/${f} ----\n${read("app/js/" + f)}`),
   "})();",
