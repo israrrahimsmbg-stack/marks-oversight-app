@@ -75,7 +75,7 @@ function lsSet(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){
 let S = null;
 function load(){ const raw = lsGet(STORE_KEY); if (raw) try { S = JSON.parse(raw); if (S && S.v === 2) return; } catch(e){} S = seed(realToday()); save(); }
 function save(){ lsSet(STORE_KEY, JSON.stringify(Object.assign({}, S, { ui: undefined }))); }
-function resetDemo(){ S = seed(realToday()); save(); location.hash = "#/dashboard"; toast("Demo data reset"); render(); }
+function resetDemo(){ S = seed(realToday()); save(); location.hash = "#/dashboard"; toast("Data reloaded"); render(); }
 const today = () => S.session.today || realToday();
 const me = () => S.users[S.session.userId] || Object.values(S.users)[0];
 function logAct(text, extra){ S.activity.unshift(Object.assign({ at:new Date().toISOString(), by:me().id, text }, extra || {})); if (S.activity.length > 500) S.activity.length = 500; }
@@ -86,7 +86,7 @@ function spill(state, text){ return h("span",{class:"spill s-" + state, text: te
 function p999(m){ return m && m.priority === "999" ? h("span",{class:"p999", title:"Priority: fire, certificates, H&S, medication and finance", text:"999"}) : null; }
 const BASIS_LABEL = { legal:"Legal requirement", guidance:"Recognised guidance", policy:"Esto Care policy", mixed:"Mixed (see each item)" };
 function basis(b){ return h("span",{class:"basis " + b, text: BASIS_LABEL[b] || b}); }
-const unverified = () => h("span",{class:"unv", title:"Not yet signed off by the compliance lead", text:"UNVERIFIED"});
+const unverified = () => h("span",{class:"unv", title:"Not yet signed off by the compliance lead", text:"Awaiting sign-off"});
 function card(title, body, opts = {}){ return h("section",{class:"card" + (opts.cls ? " " + opts.cls : "")}, title ? h("header",null, h("div",null, h("h2",{text:title}), opts.sub ? h("div",{class:"meta",text:opts.sub}) : null), opts.right || null) : null, opts.raw ? body : h("div",{class:"body"}, body)); }
 function kpi(lbl, val, sub, tone, ic, onclick){ return h("div",{class:"kpi t-" + (tone||"brand"), role: onclick ? "button" : null, tabindex: onclick ? "0" : null, onclick, onkeydown: onclick ? e => { if (e.key === "Enter") onclick(); } : null}, h("div",{class:"ico"}, icon(ic || "dash")), h("div",{class:"lbl",text:lbl}), h("div",{class:"val num",text:String(val)}), sub ? h("div",{class:"sub",text:sub}) : null); }
 function empty(msg, ic){ return h("div",{class:"empty-state"}, icon(ic || "check"), h("div",{text:msg})); }

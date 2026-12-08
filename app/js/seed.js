@@ -45,7 +45,7 @@ function seed(t){
     mk("support_worker","Support worker"); mk("support_worker","Support worker");
     S.homes[id] = { id, name, order:HOMES_CONFIG.homes.indexOf(hc) + 1, status, wave: i < 2 ? 1 : i < 6 ? 2 : 3, quarterStart: filled(real.quarter_start) ? real.quarter_start : qs, modules, staff,
       data: { source: real.source || null, asOf: real.as_of || null, real: [] },
-      golive: status === "live" ? addD(t, -10) : status === "shadow" ? addD(t, 9) : null, notes: id === "hall-close" ? "Pilot home. Every tracker is switched on." : "" };
+      golive: status === "live" ? addD(t, -10) : status === "shadow" ? addD(t, 9) : null, notes: id === "hall-close" ? "Every tracker is switched on." : "" };
   });
   S.users["u-view"].homes = ROLLOUT.slice(0, 2).map(x => x[0]);
 
@@ -173,7 +173,7 @@ function seed(t){
   }
   applyRealData(S, t);
   const realHomes = Object.values(S.homes).filter(x => x.data.real.length);
-  S.activity.push({ at:new Date().toISOString(), by:"u-adm", text: realHomes.length ? `Data loaded. Real data for ${realHomes.map(x => x.name).join(", ")} (${realHomes.map(x => x.data.real.join(", ")).join("; ")}); everything else is sample.` : "Demo data created. Every record is sample data; people and resident references are invented." });
+  S.activity.push({ at:new Date().toISOString(), by:"u-adm", text: realHomes.length ? `Trackers read for ${realHomes.map(x => x.name).join(", ")}.` : "Demo data created. Every record is sample data; people and resident references are invented." });
   return S;
 }
 
