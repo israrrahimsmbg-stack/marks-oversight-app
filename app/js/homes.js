@@ -17,7 +17,7 @@ const LEGEND = () => h("div",{class:"legend2"}, [["complete","Done"],["deficit",
 function viewHomes(){
   const hs = myHomes();
   return h("div",{class:"page"},
-    phead("Homes", "Homes and rollout", "Homes join one at a time in Mark's order. Each home moves from Not started › Setting up › Shadow mode › Live, and its modules are switched on one by one (Finance, Medication and H&S first).", cap("configure") ? [h("button",{type:"button",class:"btn ghost",onclick:()=>go("#/admin/setup")}, icon("sliders"), "Set up homes and modules")] : null),
+    phead("Homes", "Homes and rollout", "Homes join one at a time. Each home moves from Not started › Setting up › Shadow mode › Live, and its modules are switched on one by one (Finance, Medication and H&S first).", cap("configure") ? [h("button",{type:"button",class:"btn ghost",onclick:()=>go("#/admin/setup")}, icon("sliders"), "Set up homes and modules")] : null),
     h("div",{class:"rollout"}, hs.map(hm => { const on = MODS.filter(m => hm.modules[m.key]); const late = ev().all.filter(e => e.home.id === hm.id && isLate(e) && access(e.module.key, hm.id) !== "none").length;
       return h("button",{type:"button",class:"card rcard r-" + hm.status, onclick:()=>go("#/home/" + hm.id)},
         h("div",{class:"top"}, h("div",null, h("div",{class:"ord",text:`#${hm.order} in rollout · wave ${hm.wave}`}), h("h3",{text:hm.name})), h("span",{class:"spill",style:"background:var(--ss);color:var(--sc)",text:HOME_STATUS[hm.status]})),
@@ -108,10 +108,10 @@ function fireTable(homeId, title, m){
     h("thead",null, h("tr",null, [perPerson ? "Resident ref" : null,"Item","Basis","Last done","Expires / due","Status",""].filter(Boolean).map(x => h("th",{text:x})))),
     h("tbody",null, rows.sort((a,b) => ["RED","NOT_RECORDED","AMBER","GREEN","NA"].indexOf(a.rag.status) - ["RED","NOT_RECORDED","AMBER","GREEN","NA"].indexOf(b.rag.status)).map(x => h("tr",null,
       perPerson ? h("td",{text: showRefs ? (x.ref || "Home") : "Hidden"}) : null,
-      h("td",null, h("b",{text:x.rule.label}), h("div",{class:"meta",text:x.rule.legal_ref})), h("td",null, basis(x.rule.basis)), h("td",{text:x.item.last_done ? dl(x.item.last_done, { year:"numeric" }) : "–"}), h("td",{text:x.rag.due ? dl(x.rag.due, { year:"numeric" }) : "–"}),
+      h("td",null, h("b",{text:x.rule.label}), h("div",{class:"meta",text:x.rule.legal_ref}), x.item.note ? h("div",{class:"meta",style:"font-style:italic",text:"Tracker: " + x.item.note}) : null), h("td",null, basis(x.rule.basis)), h("td",{text:x.item.last_done ? dl(x.item.last_done, { year:"numeric" }) : "–"}), h("td",{text:x.rag.due ? dl(x.rag.due, { year:"numeric" }) : "–"}),
       h("td",null, spill(RAGTXT[x.rag.status][0], RAGTXT[x.rag.status][1]), h("div",{class:"meta",text:x.rag.reason})),
       h("td",null, editable && x.rag.status !== "NA" ? h("button",{type:"button",class:"btn ghost sm",onclick:()=>recordFire(homeId, x.rule, x.key, x.ref),text:"Record"}) : null)))))),
-    { raw:true, sub:(perPerson ? "One row per resident (references only, never names). " : "") + "Rated by the tested rules engine (config/rules.json). Every rule is UNVERIFIED until the compliance lead signs it off." });
+    { raw:true, sub:(perPerson ? "One row per resident (references only, never names). " : "") + "Rated by the rules library. Each rule shows its legal basis and whether the compliance lead has signed it off." });
 }
 function recordFire(homeId, rule, key, ref){
   key = key || rule.key;
@@ -128,7 +128,7 @@ function capacityTable(homeId, title){
   return card(title ? `${title}: capacity & best interest` : "Capacity & best-interest register", h("div",{class:"tw"}, h("table",{class:"t"},
     h("thead",null, h("tr",null, ["Resident ref","Record","On file","Review date","Status"].map(x => h("th",{text:x})))),
     h("tbody",null, rows.map(c => { const bad = !c.held || c.review < t; const soon = !bad && diffD(t, c.review) <= 30; return h("tr",null, h("td",{text: canSeeRefs ? c.ref : "Hidden"}), h("td",{text:c.type}), h("td",{text:c.held ? "Yes" : "No"}), h("td",{text:dl(c.review, { year:"numeric" })}), h("td",null, spill(bad ? "outstanding" : soon ? "due_soon" : "complete", !c.held ? "Missing" : bad ? "Review overdue" : soon ? "Review due" : "In date"), c.notes ? h("div",{class:"meta",text:c.notes}) : null)); })))),
-    { raw:true, sub:"Before staff manage someone's money: a mental capacity assessment, or a best-interest decision, financial support plan or appointeeship must be on file and in date (MCA 2005; Hamida, 25 Nov). Resident references only." });
+    { raw:true, sub:"Before staff manage someone's money: a mental capacity assessment, or a best-interest decision, financial support plan or appointeeship must be on file and in date (Mental Capacity Act 2005). Resident references only." });
 }
 function maintenanceTable(homeId, title){
   const t = today();
@@ -139,7 +139,7 @@ function maintenanceTable(homeId, title){
     h("tbody",null, rows.map(x => h("tr",null, h("td",{text:x.ref}), h("td",null, h("b",{text:x.issue}), (x.comments || []).length ? h("div",{class:"meta",text:"Latest: " + x.comments[x.comments.length - 1].text}) : null), h("td",{text:x.area}), h("td",{text:x.priority}), h("td",{text:dl(x.reported)}), h("td",{text:dl(x.target)}), h("td",{text:x.who}),
       h("td",null, spill(x.status === "Completed" ? "complete" : x.target < t ? "outstanding" : "in_progress", x.status === "Completed" ? "Completed" : x.target < t ? `${x.status} · past target` : x.status)),
       h("td",null, h("button",{type:"button",class:"btn ghost sm",onclick:()=>repairHistory(x.id),text:`History (${(x.comments || []).length})`}))))))),
-    { raw:true, sub: `Managers update this every Friday instead of emailing it round; operations reviews it fortnightly, and everyone can see the comment history (Zara, 25 Nov). Last Friday update: ${upd ? QA.STATE_LABEL[upd.status.state].toLowerCase() : "–"}.` });
+    { raw:true, sub: `Managers update this every Friday instead of emailing it round; operations reviews it fortnightly, and everyone can see the comment history. Last Friday update: ${upd ? QA.STATE_LABEL[upd.status.state].toLowerCase() : "–"}.` });
 }
 function repairHistory(id){
   const x = S.registers.maintenance.find(r => r.id === id); if (!x) return;
@@ -163,7 +163,7 @@ function onboardingTable(homeId, title){
   return card(title ? `${title}: new residents' onboarding documents` : "New residents' onboarding documents", h("div",{class:"tw"}, h("table",{class:"t"},
     h("thead",null, h("tr",null, h("th",{text:"Resident ref"}), h("th",{text:"Moved in"}), docs.map(d => h("th",{text:d})))),
     h("tbody",null, rows.map(r => h("tr",null, h("td",{text:r.ref}), h("td",{text:dl(r.moveIn)}), docs.map(d => h("td",null, r.docs[d] ? h("span",{class:"tick",text:"✓"}) : spill(diffD(r.moveIn, today()) > 7 ? "outstanding" : "due_soon", diffD(r.moveIn, today()) > 7 ? "Late" : "Due")))))))),
-    { raw:true, sub:"The finance team's occupancy tracker is the master copy. Initials or references only, never names. Documents are flagged as late 7 days after move-in [UNVERIFIED]." });
+    { raw:true, sub:"The finance team's occupancy tracker is the master copy. Initials or references only, never names. Documents are flagged as late 7 days after move-in." });
 }
 function staffTable(homeId, title){
   const t = today();
@@ -172,9 +172,9 @@ function staffTable(homeId, title){
   if (!cap("personal") && !QA.atLeast(access("supervision_training", homeId), "view")) return card("Staff", empty("Hidden for your role.", "lock"));
   return card(title ? `${title}: supervision & training` : "Supervision & training", h("div",{class:"tw"}, h("table",{class:"t"},
     h("thead",null, h("tr",null, h("th",{text:"Staff ref"}), h("th",{text:"Role"}), h("th",{text:"Last supervision"}), tr.map(x => h("th",{text:x})))),
-    h("tbody",null, rows.map(s => { const iss = staffIssues(s, t); return h("tr",null, h("td",{text:s.ref}), h("td",{text:s.role}), h("td",null, dl(s.supervision), " ", iss.sup ? h("span",{class:"flag",text:"over 8 weeks"}) : null),
+    h("tbody",null, rows.map(s => { const iss = staffIssues(s, t); return h("tr",null, h("td",{text:s.ref}), h("td",{text:s.role}), h("td",null, s.supervision ? dl(s.supervision) : "Not recorded", " ", iss.sup ? h("span",{class:"flag",text: s.supervision ? "over 8 weeks" : "no date in tracker"}) : null),
       tr.map(x => h("td",null, s.training[x] < t ? h("span",{class:"flag",text:"Expired " + dl(s.training[x])}) : diffD(t, s.training[x]) <= 30 ? h("span",{class:"flag warn",text:"Due " + dl(s.training[x])}) : h("span",{class:"meta",text:dl(s.training[x], { year:"numeric" })})))); })))),
-    { raw:true, sub:"Draft until Hamida's supervision and training trackers are finished. Supervision every 8 weeks and training renewal periods are UNVERIFIED Esto Care policy; Oliver McGowan training is a legal requirement (Health and Care Act 2022)." });
+    { raw:true, sub:"Supervision every 6 to 8 weeks, an annual appraisal and training renewal periods are Esto Care policy, awaiting compliance sign-off; Oliver McGowan training is a legal requirement (Health and Care Act 2022)." });
 }
 
 /* ---------- team & alert ladder for a home ---------- */
@@ -187,7 +187,7 @@ function teamPanel(hm){
       h("div",{class:"ladder"}, rung("team_leader","Owns weekly checks"), h("div",{class:"arrow"}, icon("arrowr")), rung("deputy_manager","Owns monthly checks"), h("div",{class:"arrow"}, icon("arrowr")), rung("service_manager","Owns quarterly checks"), h("div",{class:"arrow"}, icon("arrowr")),
         h("div",{class:"rung"}, h("b",{text:"Head office"}), h("small",{text:ho.map(u => u.name).join(", ")}), h("div",{class:"meta",text: S.settings.headOfficeFrom === "first" ? "Copied into every alert" : "Told when escalated"}))),
       h("div",{class:"meta",text:"When a check is not done, its owner and the next person up are alerted from 1 day late. At the escalation point the service manager and head office are added. Each level depends on the one below it."}),
-      sws.length ? h("div",{class:"banner"}, icon("lock",18), h("div",{text:`${nplural(sws.length, "support worker")} at this home: never notified and no access (Mark, 18 Nov 2026).`})) : null)),
+      sws.length ? h("div",{class:"banner"}, icon("lock",18), h("div",{text:`${nplural(sws.length, "support worker")} at this home: never notified and no access.`})) : null)),
     card("People with access to this home", h("div",{class:"tw"}, h("table",{class:"t"}, h("thead",null, h("tr",null, ["Name","Role","Alerts"].map(x => h("th",{text:x})))),
       h("tbody",null, Object.values(S.users).filter(u => QA.inHome(u, hm.id) && QA.ROLES[u.role].scope === "assigned").map(u => h("tr",null, h("td",{text:u.name}), h("td",{text:roleLabel(u.role)}), h("td",{text: u.role === "support_worker" ? "Never" : u.alerts ? "Yes" : "Off"})))))), { raw:true, right: cap("users") ? h("a",{class:"btn ghost sm",href:"#/admin/people",text:"Manage people"}) : null }));
 }

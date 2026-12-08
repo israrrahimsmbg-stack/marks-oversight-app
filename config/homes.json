@@ -1,0 +1,16 @@
+{
+  "_about": "Which homes the QA app shows, in Mark's rollout order (email 25 Nov 2026). To add a home: create data/homes/<id>.json from data/homes/_TEMPLATE.json, fill in its real tracker data, set enabled to true here, then run npm run build:app. Home names are public (estocare.com). Staff are listed by role only, never by name.",
+  "homes": [
+    { "id": "hall-close",  "name": "Hall Close",    "enabled": true,  "status": "live",    "deputy": true,  "team_leaders": 1 },
+    { "id": "pendragon",   "name": "Pendragon",     "enabled": false, "status": "shadow",  "deputy": true,  "team_leaders": 1 },
+    { "id": "effingham",   "name": "Effingham",     "enabled": false, "status": "setup",   "deputy": false, "team_leaders": 2 },
+    { "id": "ragstone",    "name": "Ragstone Road", "enabled": false, "status": "planned", "deputy": true,  "team_leaders": 1 },
+    { "id": "stoke-poges", "name": "Stoke Poges",   "enabled": false, "status": "planned", "deputy": true,  "team_leaders": 1 },
+    { "id": "waxlow",      "name": "Waxlow",        "enabled": false, "status": "planned", "deputy": true,  "team_leaders": 1 },
+    { "id": "lambourne",   "name": "Lambourne",     "enabled": false, "status": "planned", "deputy": true,  "team_leaders": 1 },
+    { "id": "queenswood",  "name": "Queenswood",    "enabled": false, "status": "planned", "deputy": true,  "team_leaders": 1 },
+    { "id": "hermitage",   "name": "Hermitage",     "enabled": false, "status": "planned", "deputy": false, "team_leaders": 1 },
+    { "id": "wansbeck-a",  "name": "Wansbeck A",    "enabled": false, "status": "planned", "deputy": true,  "team_leaders": 1 },
+    { "id": "wansbeck-h",  "name": "Wansbeck H",    "enabled": false, "status": "planned", "deputy": true,  "team_leaders": 1 }
+  ]
+}
