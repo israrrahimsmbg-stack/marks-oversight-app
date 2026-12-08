@@ -31,6 +31,8 @@ function seed(t){
     ["u-ops","Zoe Hart","operations","Operations & housing"],["u-adm","Zain Malik","super_admin","Business analyst / app builder"],["u-view","Visiting auditor","viewer","Read-only demo account"]];
   HO.forEach(([id, name, role, title]) => S.users[id] = { id, name, role, title, homes: role === "viewer" ? ["hall-close"] : [], email: name.toLowerCase().replace(/[^a-z]+/g,".") + "@example.org", alerts:true });
 
+  if (PEOPLE && PEOPLE.head_office) for (const [id, p] of Object.entries(PEOPLE.head_office)) if (S.users[id]) Object.assign(S.users[id], p, { real:true });
+
   ROLLOUT.forEach(([id, name], i) => {
     const hc = HOME_CFG[id], real = HOME_DATA[id] || {};
     const status = hc.status || "planned";
@@ -182,7 +184,7 @@ function applyRealData(S, t){
     const tag = k => { if (!hm.data.real.includes(k)) hm.data.real.push(k); };
     const byRole = role => (hm.staff[role] || [])[0] || hm.staff.service_manager[0];
     // with real data, staff are shown by role only (no real or invented names next to real records)
-    for (const ids of Object.values(hm.staff)) ids.forEach((uidv, k) => { const u = S.users[uidv]; const r = u.title.split(",")[0]; u.name = `${hm.name} ${r.toLowerCase()}${ids.length > 1 ? " " + (k + 1) : ""}`; });
+    for (const ids of Object.values(hm.staff)) ids.forEach((uidv, k) => { const u = S.users[uidv]; const r = u.title.split(",")[0]; const named = (((PEOPLE || {}).homes || {})[hm.id] || {})[u.role]; if (named && named[k]) { u.name = named[k]; u.real = true; } else u.name = `${hm.name} ${r.toLowerCase()}${ids.length > 1 ? " " + (k + 1) : ""}`; });
     if (filled(real.quarter_start)) tag("quarter dates");
     if (filled(real.residents)) tag("number of residents");
     // fire log and certificates

@@ -6,7 +6,7 @@
 // The engine is NOT copied by hand: src/rules and src/qa are inlined, so the app always
 // behaves exactly like the tested code (ADR-0008). Run: npm run build:app
 
-import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -30,6 +30,10 @@ for (const f of readdirSync(join(root, "data/homes")).filter(f => f.endsWith(".j
   homeData[d.home] = d;
 }
 
+// real staff names for the private preview only (git-ignored, CLAUDE.md rule 3)
+const peoplePath = join(root, "data/live/people.json");
+const people = existsSync(peoplePath) ? JSON.parse(readFileSync(peoplePath, "utf8")) : null;
+
 const appFiles = ["core.js", "seed.js", "model.js", "views.js", "homes.js", "admin.js", "main.js"];
 const bundle = [
   "/* Esto Care QA app. Built by app/build.mjs: edit app/js and src/, not this file. */",
@@ -39,6 +43,7 @@ const bundle = [
   `const RULES_CONFIG = ${read("config/rules.json").trim()};`,
   `const HOMES_CONFIG = ${read("config/homes.json").trim()};`,
   `const HOME_DATA = ${JSON.stringify(homeData)};`,
+  `const PEOPLE = ${JSON.stringify(people)};`,
   engine,
   ...appFiles.map(f => `// ---- app/js/${f} ----\n${read("app/js/" + f)}`),
   "})();",
