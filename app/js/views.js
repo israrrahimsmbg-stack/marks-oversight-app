@@ -348,7 +348,7 @@ function viewCalendar(){
 /* Which parts of each home's data are real (data/homes/<id>.json) and which are still sample. */
 function dataBanner(hs){
   const lines = hs.filter(x => x.data).map(x => x.data.real.length
-    ? `${x.name}: real ${x.data.real.join(", ")}${x.data.asOf ? ` (as of ${dl(x.data.asOf)})` : ""}. Everything else is sample.`
+    ? `${x.name}: real data from the trackers (as of ${x.data.asOf ? dl(x.data.asOf) : "the last read"}) for ${x.data.real.join(", ")}. Still sample: ${(x.data.sampleModules || []).join(", ") || "nothing"}.`
     : `${x.name}: sample records for now, waiting for the real trackers. The layout, checks and rules are the real ones.`);
   if (!lines.length) return null;
   const allReal = hs.every(x => x.data && x.data.real.length);

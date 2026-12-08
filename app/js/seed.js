@@ -181,6 +181,8 @@ function applyRealData(S, t){
     const real = HOME_DATA[hm.id]; if (!real) continue;
     const tag = k => { if (!hm.data.real.includes(k)) hm.data.real.push(k); };
     const byRole = role => (hm.staff[role] || [])[0] || hm.staff.service_manager[0];
+    // with real data, staff are shown by role only (no real or invented names next to real records)
+    for (const ids of Object.values(hm.staff)) ids.forEach((uidv, k) => { const u = S.users[uidv]; const r = u.title.split(",")[0]; u.name = `${hm.name} ${r.toLowerCase()}${ids.length > 1 ? " " + (k + 1) : ""}`; });
     if (filled(real.quarter_start)) tag("quarter dates");
     if (filled(real.residents)) tag("number of residents");
     // fire log and certificates
@@ -194,12 +196,16 @@ function applyRealData(S, t){
     }
     // check records from the trackers
     if (Array.isArray(real.checks) && real.checks.length) {
+      // a module with real tracker data shows ONLY real records: drop its sample records first
+      for (const mk of new Set(real.checks.map(c => c.module))) { const m = MODS.find(x => x.key === mk); if (m) for (const chk of QA.checksForModule(CFG, hm, m)) delete S.records[chk.id]; }
       for (const c of real.checks) {
         const m = MODS.find(x => x.key === c.module); if (!m) continue;
         const chk = QA.checksForModule(CFG, hm, m).find(x => x.level === c.level && x.n === c.n); if (!chk) continue;
+        if (c.on_hold) { S.records[chk.id] = { onHold:{ reason:c.on_hold, review:null }, answers:{}, real:true }; continue; }
         const qsList = QA.questionsFor(m, chk.level);
         const answers = {};
-        if (!c.blank) qsList.forEach((q, i) => { const set = CFG.answer_sets[q.answers]; answers[i] = i < (c.not_met || 0) ? set.bad[0] : set.options.find(x => !set.bad.includes(x) && x !== "N/A"); });
+        if (Array.isArray(c.answers) && c.answers.length) c.answers.forEach((a, i) => { if (a && i < qsList.length) answers[i] = a; });
+        else if (!c.blank) qsList.forEach((q, i) => { const set = CFG.answer_sets[q.answers]; answers[i] = i < (c.not_met || 0) ? set.bad[0] : set.options.find(x => !set.bad.includes(x) && x !== "N/A"); });
         S.records[chk.id] = filled(c.submitted_on) ? { answers, submitted:true, submittedAt:c.submitted_on + "T12:00:00Z", submittedBy:byRole(c.by_role || "team_leader"), evidence:c.note || "", real:true } : { answers:{}, submitted:false, real:true };
       }
       tag("tracker checks");
@@ -208,9 +214,13 @@ function applyRealData(S, t){
     if (Array.isArray(real.actions) && real.actions.length) {
       for (const id of Object.keys(S.actions)) if (S.actions[id].homeId === hm.id) delete S.actions[id];
       const pre = (hm.name.match(/\b[A-Z]/g) || ["X"]).join("").slice(0, 2);
+      const perMod = {};
       real.actions.forEach((a, i) => {
+        perMod[a.module] = (perMod[a.module] || 0) + 1;
         const short = ((MOD[a.module] || {}).short || "ACT").replace("&", "");
-        const ref = `${pre}-${short}-${String(i + 1).padStart(3, "0")}`, id = "a-" + ref.toLowerCase();
+        let ref = a.tracker_ref && !/\s/.test(a.tracker_ref) ? a.tracker_ref : `${pre}-${short}-${String(perMod[a.module]).padStart(3, "0")}`;
+        if (Object.values(S.actions).some(x => x.ref === ref)) ref = `${ref}-${i + 1}`;
+        const id = "a-" + ref.toLowerCase().replace(/[^a-z0-9-]/g, "-");
         S.actions[id] = { id, ref, homeId:hm.id, module:a.module, source:a.source || "", finding:a.finding || "", action:a.action || "", priority:a.priority || "Medium",
           ownerId: a.owner_role ? byRole(a.owner_role) : null, identified:a.identified || t, target:a.target || null, updateDue:null, nextStep:a.next_step || "", nextStepDate:null,
           status:a.status || "Not started", evidence:a.evidence || "", verifiedBy:null, verifiedOn:null, hold:null, comments:[], createdBy:"u-qa", real:true };
@@ -221,9 +231,17 @@ function applyRealData(S, t){
     if (Array.isArray(real.maintenance) && real.maintenance.length) {
       const pre = (hm.name.match(/\b[A-Z]/g) || ["X"]).join("").slice(0, 2);
       S.registers.maintenance = S.registers.maintenance.filter(x => x.homeId !== hm.id);
-      real.maintenance.forEach((x, i) => S.registers.maintenance.push({ id:uid(), homeId:hm.id, ref:`${pre}-MNT-${String(i + 1).padStart(3, "0")}`, issue:x.issue, area:x.area || "", priority:x.priority || "Medium", reported:x.reported, target:x.target || null, who:x.who || "", status:x.status || "Open", real:true }));
+      real.maintenance.forEach((x, i) => S.registers.maintenance.push({ id:uid(), homeId:hm.id, ref:`${pre}-MNT-${String(i + 1).padStart(3, "0")}`, issue:x.issue, area:x.area || "", priority:x.priority || "Medium", reported:x.reported, target:x.target || null, who:x.who || "", status:x.status || "Open", note:x.note || "", real:true }));
       tag("maintenance");
     }
+    // sample registers with invented resident or staff details would read as real next to real data: drop them
+    if (hm.data.real.length) {
+      S.registers.capacity = S.registers.capacity.filter(x => x.homeId !== hm.id);
+      S.registers.onboarding = S.registers.onboarding.filter(x => x.homeId !== hm.id);
+      S.registers.staff = S.registers.staff.filter(x => x.homeId !== hm.id);
+    }
+    const realMods = new Set([...(real.checks || []).map(c => c.module), ...(real.actions || []).map(a => a.module), ...(real.maintenance || []).length ? ["maintenance"] : [], ...Object.keys(real.fire_and_certificates || {}).length ? ["fire_property"] : []]);
+    hm.data.sampleModules = MODS.filter(m => hm.modules[m.key] && !realMods.has(m.key)).map(m => m.label);
     // tracker file paths
     for (const [mod, path] of Object.entries(real.trackers || {})) {
       const row = S.registers.trackers.find(x => x.homeId === hm.id && x.module === mod);

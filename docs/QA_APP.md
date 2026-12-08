@@ -147,4 +147,12 @@ ZACK asked for the preview to show **Hall Close only**, with real data, and then
 - Staff go in by role only (service manager, deputy, team leader), and residents by reference only (R01, R02), never names (CLAUDE.md rule 3).
 - To add a home: create its data file, set `enabled` to `true`, run `npm run build:app`.
 
-Status on 8 Dec 2026: Hall Close's data file is empty because the real Hall Close tracker files are not in the project files yet. The preview shows Hall Close's layout with sample records until they are uploaded.
+Status on 8 Dec 2026: Hall Close's data file is filled from its real trackers on SharePoint (finance, medication, IronOak H&S, infection control, certificates with FRA and legionella actions, the weekly fire log of 23 Nov, and the maintenance register), read by `scripts/import/hall_close.py`. Care records, occupancy, QA audit, spot checks, manager reports and supervision are still sample; the Overview banner lists them.
+
+How the trackers were mapped (for Hamida to check):
+- Finance weekly: the 18 Met / Not met / N/A answers as recorded. Weeks with some answers missing show as not done (tracker: "Incomplete"). Week 4 was a blank upload.
+- Medication weekly: each of the 8 areas is Met at 100%, Not met below 100%, N/A when blank. Week 4 was supplied blank.
+- IronOak H&S: the tracker starts on 2 Nov 2026 (quarter week 5); weeks 1 to 4 show on hold. "Review" answers count as not met; the CO alarm question is unanswered every week.
+- Infection control: the October 2026 audit (86.7%) mapped by section onto the app's 9 questions.
+- Gas safety, EPC and fire risk assessment use the earlier expiry of the main house and the annexe.
+- Actions keep their tracker references. Most have no owner or target date in the trackers, so the app shows "No owner" and "Deadline required".
