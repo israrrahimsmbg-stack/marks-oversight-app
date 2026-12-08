@@ -2,7 +2,7 @@
 title: QA & Compliance app (Mark's "QA App"): design, access and rollout
 status: DRAFT v0.2, working preview built 26 Nov 2026, traceability check 26 Nov (docs/TRACEABILITY.md)
 owner: Zakir Hussain
-last_reviewed: 2026-11-26
+last_reviewed: 2026-12-08
 review_every_days: 14
 ---
 
@@ -136,3 +136,15 @@ npm test                 # includes tests/qa.test.js (schedule, alerts, access, 
 ```
 
 Open `app/dist/index.html` in a browser. Use the **Demo** panel at the bottom of the menu to switch person and date. Every person and resident reference in the preview is invented (CLAUDE.md rule 3); home names are the public names from estocare.com.
+
+### 9.1 One home at a time (8 Dec 2026)
+
+ZACK asked for the preview to show **Hall Close only**, with real data, and then add the other homes one by one.
+
+- `config/homes.json` lists all 11 homes in Mark's order. Only homes with `"enabled": true` appear. Today that is Hall Close.
+- `data/homes/<id>.json` holds a home's **real** data: quarter start date, number of residents, fire log and certificate dates, tracker check results, actions, maintenance log and tracker file paths. Copy `data/homes/_TEMPLATE.json` to start a new home.
+- Anything left empty in that file falls back to **sample** data, and the Overview says on screen which parts are real and which are sample.
+- Staff go in by role only (service manager, deputy, team leader), and residents by reference only (R01, R02), never names (CLAUDE.md rule 3).
+- To add a home: create its data file, set `enabled` to `true`, run `npm run build:app`.
+
+Status on 8 Dec 2026: Hall Close's data file is empty because the real Hall Close tracker files are not in the project files yet. The preview shows Hall Close's layout with sample records until they are uploaded.

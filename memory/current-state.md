@@ -1,6 +1,6 @@
 ---
 title: Current state
-last_reviewed: 2026-11-26
+last_reviewed: 2026-12-08
 review_every_days: 7
 ---
 
@@ -21,6 +21,12 @@ review_every_days: 7
   - tracker files register with a stray-copy flag
   - settings editable by Mark, Nafisa, Hamida and Zara's roles
 - New questions Q9 to Q11.
+
+## Update 2026-12-08: preview narrowed to Hall Close only
+
+- ZACK asked to see the app with Hall Close only, then add homes one by one. `config/homes.json` now picks which homes show (only Hall Close enabled); each home's real data goes in `data/homes/<id>.json` (template `_TEMPLATE.json`). Empty values fall back to sample data, and the Overview says which parts are real.
+- Preview: private artifact https://claude.ai/artifact/MWN2qAFNMptzPbTRZZVPWF (Hall Close only, sample records).
+- Blocker: no real Hall Close tracker data in the project files (the 25 Nov transcript only describes the trackers). Waiting on ZACK to upload the Hall Close Audits 2026 trackers and certificate dates.
 
 ## Update 2026-11-26: QA app preview built
 

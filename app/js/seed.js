@@ -1,12 +1,14 @@
-/* ===================== sample data (invented) =====================
-   Real home names (public, from estocare.com) in Mark's rollout order, 25 Nov 2026.
-   Every person, resident reference and finding below is INVENTED (CLAUDE.md rule 3).
-   Dates are generated relative to "today" so the demo always looks current. */
+/* ===================== data: one house at a time =====================
+   Which homes show comes from config/homes.json (enabled: true), in Mark's rollout order.
+   Each home's REAL data lives in data/homes/<id>.json (HOME_DATA, inlined by the build).
+   Anything a home's file leaves empty falls back to SAMPLE data generated here, and the
+   app says on screen which parts are real and which are sample.
+   Sample people, resident references and findings are INVENTED (CLAUDE.md rule 3).
+   Sample dates are generated relative to "today" so the demo always looks current. */
 
-const ROLLOUT = [
-  ["hall-close","Hall Close"],["pendragon","Pendragon"],["effingham","Effingham"],["ragstone","Ragstone Road"],["stoke-poges","Stoke Poges"],
-  ["waxlow","Waxlow"],["lambourne","Lambourne"],["queenswood","Queenswood"],["hermitage","Hermitage"],["wansbeck-a","Wansbeck A"],["wansbeck-h","Wansbeck H"]
-];
+const ROLLOUT = HOMES_CONFIG.homes.filter(x => x.enabled).map(x => [x.id, x.name]);
+const HOME_CFG = Object.fromEntries(HOMES_CONFIG.homes.map(x => [x.id, x]));
+const filled = v => v !== null && v !== undefined && v !== "";
 const FIRST = ["Aisha","Ben","Chloe","Dan","Ella","Femi","Grace","Hari","Isla","Jon","Kemi","Liam","Maya","Nia","Omar","Priya","Ravi","Sana","Tom","Uma","Vik","Wren","Yusuf","Zoe","Alex","Bea","Cal","Dee","Eli","Faye","Gus","Hana","Ivo","Jas","Kai","Lola","Max","Noor","Ola","Pip"];
 const LAST = ["Archer","Bell","Clarke","Dale","Evans","Fox","Grant","Hale","Irwin","Jones","Khan","Lane","Moss","Nash","Owen","Patel","Reid","Shaw","Todd","Vale","Webb","Young"];
 
@@ -30,18 +32,20 @@ function seed(t){
   HO.forEach(([id, name, role, title]) => S.users[id] = { id, name, role, title, homes: role === "viewer" ? ["hall-close"] : [], email: name.toLowerCase().replace(/[^a-z]+/g,".") + "@example.org", alerts:true });
 
   ROLLOUT.forEach(([id, name], i) => {
-    const status = i === 0 ? "live" : i === 1 ? "shadow" : i === 2 ? "setup" : "planned";
+    const hc = HOME_CFG[id], real = HOME_DATA[id] || {};
+    const status = hc.status || "planned";
     const modules = Object.fromEntries(MODS.map(m => [m.key, i === 0 ? true : m.wave === 1]));
     const staff = { service_manager:[], deputy_manager:[], team_leader:[], support_worker:[] };
     const mk = (role, title) => { const uidv = `u-${id}-${role}-${staff[role].length + 1}`; S.users[uidv] = { id:uidv, name:person(), role, title:`${title}, ${name}`, homes:[id], email:`${uidv}@example.org`, alerts:true }; staff[role].push(uidv); };
     mk("service_manager","Service manager");
-    if (!["effingham","hermitage"].includes(id)) mk("deputy_manager","Deputy manager");
-    mk("team_leader","Team leader"); if (id === "effingham") mk("team_leader","Team leader");
+    if (hc.deputy !== false) mk("deputy_manager","Deputy manager");
+    for (let k = 0; k < (hc.team_leaders || 1); k++) mk("team_leader","Team leader");
     mk("support_worker","Support worker"); mk("support_worker","Support worker");
-    S.homes[id] = { id, name, order:i + 1, status, wave: i < 2 ? 1 : i < 6 ? 2 : 3, quarterStart: qs, modules, staff,
+    S.homes[id] = { id, name, order:HOMES_CONFIG.homes.indexOf(hc) + 1, status, wave: i < 2 ? 1 : i < 6 ? 2 : 3, quarterStart: filled(real.quarter_start) ? real.quarter_start : qs, modules, staff,
+      data: { source: real.source || null, asOf: real.as_of || null, real: [] },
       golive: status === "live" ? addD(t, -10) : status === "shadow" ? addD(t, 9) : null, notes: id === "hall-close" ? "Pilot home. Every tracker is switched on." : "" };
   });
-  S.users["u-view"].homes = ["hall-close","pendragon"];
+  S.users["u-view"].homes = ROLLOUT.slice(0, 2).map(x => x[0]);
 
   // check records for homes that are running
   const live = Object.values(S.homes).filter(hm => hm.status === "live" || hm.status === "shadow");
@@ -70,8 +74,10 @@ function seed(t){
     }
   }
 
+  const hasReal = (id, k) => Array.isArray((HOME_DATA[id] || {})[k]) && HOME_DATA[id][k].length > 0;
   // actions: invented findings modelled on the kinds of things the trackers record
   const A = (hm, mod, finding, action, priority, o) => {
+    if (!S.homes[hm] || hasReal(hm, "actions")) return;
     const n = Object.values(S.actions).filter(a => a.homeId === hm && a.module === mod).length + 1;
     const ref = `${hm === "hall-close" ? "HC" : "PN"}-${MOD[mod].short.replace("&","")}-${String(n).padStart(3,"0")}`;
     const id = "a-" + ref.toLowerCase();
@@ -121,7 +127,8 @@ function seed(t){
   const careRules = RULES_CONFIG.rules.filter(r => r.category === "care_records");
   for (const hm of live) {
     const pre = hm.id === "hall-close" ? "HC" : "PN";
-    S.registers.residents[hm.id] = Array.from({ length: hm.id === "hall-close" ? 5 : 4 }, (_, i) => `${pre}-R0${i+1}`);
+    const nRes = (HOME_DATA[hm.id] || {}).residents;
+    S.registers.residents[hm.id] = Array.from({ length: filled(nRes) ? nRes : hm.id === "hall-close" ? 5 : 4 }, (_, i) => `${pre}-R0${i+1}`);
     S.registers.fire[hm.id] = S.registers.fire[hm.id] || {};
     S.registers.residents[hm.id].forEach((ref, i) => {
       for (const r of careRules) {
@@ -150,7 +157,7 @@ function seed(t){
       S.registers.capacity.push({ id:uid(), homeId:hm.id, ref:`${pre}-R0${i+1}`, type, held: i !== 4 || hm.id !== "hall-close", review, notes: i === 4 && hm.id === "hall-close" ? "Not on file. Ask the social worker." : "" });
     });
     [["Upstairs lighting","Electrical","High",-12,-2,"Awaiting contractor"],["Hot water upstairs","Plumbing / heating","High",-12,-1,"Awaiting contractor"],["Bathroom extractor fan","Ventilation","Medium",-30,5,"Open"],["Garden gate latch","External","Low",-40,-10,"Open"],["Kitchen cupboard door","Fixtures","Low",-20,-14,"Completed"]].forEach(([issue, area, pri, rep, tgt, st], i) => {
-      if (hm.id !== "hall-close" && i > 2) return;
+      if ((hm.id !== "hall-close" && i > 2) || hasReal(hm.id, "maintenance")) return;
       S.registers.maintenance.push({ id:uid(), homeId:hm.id, ref:`${pre}-MNT-${String(i+1).padStart(3,"0")}`, issue, area, priority:pri, reported:addD(t, rep), target:addD(t, tgt), who: i < 2 ? "Landlord (IronOak)" : "Esto Care maintenance", status:st });
     });
     [["R06", -9], ["R07", -2]].forEach(([r, moved]) => {
@@ -162,6 +169,65 @@ function seed(t){
         supervision: addD(t, -Math.floor(R() * 75)), training:{ "Safeguarding adults": addD(t, Math.floor(R() * 400) - 40), "Medication competency": addD(t, Math.floor(R() * 360) - 30), "Fire safety": addD(t, Math.floor(R() * 360) - 20), "Oliver McGowan Tier 1": addD(t, Math.floor(R() * 900) - 60) } });
     }
   }
-  S.activity.push({ at:new Date().toISOString(), by:"u-adm", text:"Demo data created. Every person and resident reference is invented." });
+  applyRealData(S, t);
+  const realHomes = Object.values(S.homes).filter(x => x.data.real.length);
+  S.activity.push({ at:new Date().toISOString(), by:"u-adm", text: realHomes.length ? `Data loaded. Real data for ${realHomes.map(x => x.name).join(", ")} (${realHomes.map(x => x.data.real.join(", ")).join("; ")}); everything else is sample.` : "Demo data created. Every record is sample data; people and resident references are invented." });
   return S;
+}
+
+/* Lay each home's real data (data/homes/<id>.json) over the sample. Only filled values count. */
+function applyRealData(S, t){
+  for (const hm of Object.values(S.homes)) {
+    const real = HOME_DATA[hm.id]; if (!real) continue;
+    const tag = k => { if (!hm.data.real.includes(k)) hm.data.real.push(k); };
+    const byRole = role => (hm.staff[role] || [])[0] || hm.staff.service_manager[0];
+    if (filled(real.quarter_start)) tag("quarter dates");
+    if (filled(real.residents)) tag("number of residents");
+    // fire log and certificates
+    const fc = real.fire_and_certificates || {};
+    for (const [key, v] of Object.entries(fc)) {
+      if (!v || key.startsWith("_")) continue;
+      if (v.applicable === false) { S.registers.fire[hm.id][key] = { applicable:false }; tag("fire and certificates"); continue; }
+      if (!filled(v.last_done) && !filled(v.expires)) continue;
+      S.registers.fire[hm.id][key] = Object.assign({}, S.registers.fire[hm.id][key], filled(v.last_done) ? { last_done:v.last_done } : {}, filled(v.expires) ? { expires:v.expires } : {}, { real:true });
+      tag("fire and certificates");
+    }
+    // check records from the trackers
+    if (Array.isArray(real.checks) && real.checks.length) {
+      for (const c of real.checks) {
+        const m = MODS.find(x => x.key === c.module); if (!m) continue;
+        const chk = QA.checksForModule(CFG, hm, m).find(x => x.level === c.level && x.n === c.n); if (!chk) continue;
+        const qsList = QA.questionsFor(m, chk.level);
+        const answers = {};
+        if (!c.blank) qsList.forEach((q, i) => { const set = CFG.answer_sets[q.answers]; answers[i] = i < (c.not_met || 0) ? set.bad[0] : set.options.find(x => !set.bad.includes(x) && x !== "N/A"); });
+        S.records[chk.id] = filled(c.submitted_on) ? { answers, submitted:true, submittedAt:c.submitted_on + "T12:00:00Z", submittedBy:byRole(c.by_role || "team_leader"), evidence:c.note || "", real:true } : { answers:{}, submitted:false, real:true };
+      }
+      tag("tracker checks");
+    }
+    // actions
+    if (Array.isArray(real.actions) && real.actions.length) {
+      for (const id of Object.keys(S.actions)) if (S.actions[id].homeId === hm.id) delete S.actions[id];
+      const pre = (hm.name.match(/\b[A-Z]/g) || ["X"]).join("").slice(0, 2);
+      real.actions.forEach((a, i) => {
+        const short = ((MOD[a.module] || {}).short || "ACT").replace("&", "");
+        const ref = `${pre}-${short}-${String(i + 1).padStart(3, "0")}`, id = "a-" + ref.toLowerCase();
+        S.actions[id] = { id, ref, homeId:hm.id, module:a.module, source:a.source || "", finding:a.finding || "", action:a.action || "", priority:a.priority || "Medium",
+          ownerId: a.owner_role ? byRole(a.owner_role) : null, identified:a.identified || t, target:a.target || null, updateDue:null, nextStep:a.next_step || "", nextStepDate:null,
+          status:a.status || "Not started", evidence:a.evidence || "", verifiedBy:null, verifiedOn:null, hold:null, comments:[], createdBy:"u-qa", real:true };
+      });
+      tag("actions");
+    }
+    // maintenance log
+    if (Array.isArray(real.maintenance) && real.maintenance.length) {
+      const pre = (hm.name.match(/\b[A-Z]/g) || ["X"]).join("").slice(0, 2);
+      S.registers.maintenance = S.registers.maintenance.filter(x => x.homeId !== hm.id);
+      real.maintenance.forEach((x, i) => S.registers.maintenance.push({ id:uid(), homeId:hm.id, ref:`${pre}-MNT-${String(i + 1).padStart(3, "0")}`, issue:x.issue, area:x.area || "", priority:x.priority || "Medium", reported:x.reported, target:x.target || null, who:x.who || "", status:x.status || "Open", real:true }));
+      tag("maintenance");
+    }
+    // tracker file paths
+    for (const [mod, path] of Object.entries(real.trackers || {})) {
+      const row = S.registers.trackers.find(x => x.homeId === hm.id && x.module === mod);
+      if (row && filled(path)) { row.path = path; tag("tracker paths"); }
+    }
+  }
 }

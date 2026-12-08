@@ -5,7 +5,7 @@
 const CFG = QA_CONFIG;
 const MODS = CFG.modules;
 const MOD = Object.fromEntries(MODS.map(m => [m.key, m]));
-const STORE_KEY = "esto-qa-demo-v2";
+const STORE_KEY = "esto-qa-demo-v3";
 
 /* ---------- DOM ---------- */
 function h(tag, attrs, ...kids){

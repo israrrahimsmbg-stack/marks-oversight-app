@@ -6,7 +6,7 @@
 // The engine is NOT copied by hand: src/rules and src/qa are inlined, so the app always
 // behaves exactly like the tested code (ADR-0008). Run: npm run build:app
 
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -23,6 +23,13 @@ const names = new Set();
 for (const f of engineFiles) for (const m of read(f).matchAll(/^export (?:const|let|function|class) ([A-Za-z_$][\w$]*)/gm)) names.add(m[1]);
 const engine = `const QA = (() => {\n${engineFiles.map(f => `// ---- ${f} ----\n${flatten(read(f))}`).join("\n")}\nreturn { ${[...names].join(", ")} };\n})();`;
 
+// one real-data file per home (data/homes/<id>.json); _TEMPLATE.json is the blank to copy
+const homeData = {};
+for (const f of readdirSync(join(root, "data/homes")).filter(f => f.endsWith(".json") && !f.startsWith("_"))) {
+  const d = JSON.parse(read("data/homes/" + f));
+  homeData[d.home] = d;
+}
+
 const appFiles = ["core.js", "seed.js", "model.js", "views.js", "homes.js", "admin.js", "main.js"];
 const bundle = [
   "/* Esto Care QA app. Built by app/build.mjs: edit app/js and src/, not this file. */",
@@ -30,6 +37,8 @@ const bundle = [
   "(function () {",
   `const QA_CONFIG = ${read("config/qa-modules.json").trim()};`,
   `const RULES_CONFIG = ${read("config/rules.json").trim()};`,
+  `const HOMES_CONFIG = ${read("config/homes.json").trim()};`,
+  `const HOME_DATA = ${JSON.stringify(homeData)};`,
   engine,
   ...appFiles.map(f => `// ---- app/js/${f} ----\n${read("app/js/" + f)}`),
   "})();",
