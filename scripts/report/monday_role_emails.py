@@ -77,8 +77,8 @@ def build(key, L, secs):
         out += ["DATA CHECK (admin only)", "- Source: Hall Close trackers on SharePoint, read by scripts/import/hall_close.py.",
                 "- Sample data left in the app: none.", "- Staff by real name (private preview only); residents by reference only.", ""]
     out += [f"Open the app to see every item, who owns it and the next step:\n{APP}", "",
-            "Residents are shown by reference only. Rules and timings are UNVERIFIED until Hamida signs them off.", "",
-            f"Sent to: {name} ({pos}).", "Esto Care QA app (preview)"]
+            "Residents are shown by reference only. Items marked 'Awaiting sign-off' in the app are not yet confirmed by the compliance lead.", "",
+            f"Sent to: {name} ({pos}).", "Esto Care QA app"]
     return nice("\n".join(out))
 
 if __name__ == "__main__":

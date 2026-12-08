@@ -30,7 +30,7 @@ for name,items in secs.items():
     if len(items)>cap: out.append(f"- …and {len(items)-cap} more in the app")
     out.append("")
 out+=["Open the app to see every item, who owns it and the next step: https://claude.ai/artifact/MWN2qAFNMptzPbTRZZVPWF","",
-"Residents are shown by reference only. Rules and timings are UNVERIFIED until Hamida signs them off.","",
-"Esto Care QA app (preview)"]
+"Residents are shown by reference only. Items marked 'Awaiting sign-off' in the app are not yet confirmed by the compliance lead.","",
+"Esto Care QA app"]
 open(sys.argv[2],'w').write("\n".join(out))
 # usage: node scripts/report/export_monday.cjs /tmp/monday.txt && python3 -I scripts/report/monday_email.py /tmp/monday.txt /tmp/email.txt
