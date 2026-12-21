@@ -54,6 +54,7 @@ SharePoint calculated columns can't use "today" reliably (they only recalculate 
 | **2. Escalations** | Runs after flow 1 (or daily 07:30) | Items where EscalationLevel ≥ 2 and (level went up, or LastEscalatedOn is 7+ days ago): one **digest email per person per day** to the service manager (or delegate) and deputy; at level 3 also the HeadOffice people with ReceivesEscalations. Writes LastEscalatedOn / LastEscalationLevel. |
 | **3. Monday report** | Recurrence, Mondays 07:00 London time [TBC B2] | Reads TrackerItems and Actions; builds an HTML email: totals, **reds without a plan first**, all reds with owner and next step, by-service table, forward look 7/14/30/90; deep links into the app for each line. Sends from a shared mailbox to HeadOffice where ReceivesMondayReport = Yes; writes ReportLog. |
 | **4. Daily exceptions** (optional, BR-02) | Weekdays 08:00 | New reds since yesterday only. |
+| **6. Write to Excel tracker** (ADR-0011) | SharePoint "When an item is created or modified" on check and action lists, from the app | Finds the home's tracker file and table, then adds or updates the matching row (Excel Online (Business): "Add a row into a table" / "Update a row", keyed on week or action reference). One-way only: app to Excel. The Excel files are read-only except for a few named editors (Q12). Trackers must be Excel tables with fixed column names. |
 | **5. Audit on edit** (optional) | SharePoint "When an item is created or modified" | Backstop if anyone edits the list outside the app. |
 
 ## 5. The app (canvas, phone layout first)

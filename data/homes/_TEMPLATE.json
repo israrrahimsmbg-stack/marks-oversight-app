@@ -1,0 +1,113 @@
+{
+  "_about": "Real data for <Home name>. Any value left null, or any list left empty, falls back to SAMPLE (invented) data in the preview, and the app says so on screen. Dates are YYYY-MM-DD. Staff by ROLE only (service_manager, deputy_manager, team_leader), never names. Residents by reference only (R01, R02...), never names, initials or health details.",
+  "home": "<id>",
+  "source": null,
+  "as_of": null,
+  "residents": null,
+  "fire_and_certificates": {
+    "fire_alarm_weekly_test": {
+      "last_done": null
+    },
+    "fire_drill": {
+      "last_done": null
+    },
+    "fire_exit_check": {
+      "last_done": null
+    },
+    "emergency_lighting_monthly": {
+      "last_done": null
+    },
+    "water_temperature_checks": {
+      "last_done": null
+    },
+    "smoke_co_alarms": {
+      "last_done": null
+    },
+    "fire_alarm_service": {
+      "applicable": true,
+      "last_done": null,
+      "expires": null
+    },
+    "fire_risk_assessment": {
+      "applicable": true,
+      "last_done": null,
+      "expires": null
+    },
+    "fire_extinguisher_service": {
+      "applicable": true,
+      "last_done": null,
+      "expires": null
+    },
+    "gas_safety": {
+      "applicable": true,
+      "last_done": null,
+      "expires": null
+    },
+    "eicr": {
+      "applicable": true,
+      "last_done": null,
+      "expires": null
+    },
+    "pat": {
+      "applicable": true,
+      "last_done": null,
+      "expires": null
+    },
+    "epc": {
+      "applicable": true,
+      "last_done": null,
+      "expires": null
+    },
+    "legionella_risk_assessment": {
+      "applicable": true,
+      "last_done": null,
+      "expires": null
+    },
+    "loler_hoist": {
+      "applicable": true,
+      "last_done": null,
+      "expires": null
+    },
+    "hmo_licence": {
+      "applicable": true,
+      "last_done": null,
+      "expires": null
+    }
+  },
+  "checks": [],
+  "_checks_example": {
+    "module": "finance",
+    "level": "weekly",
+    "n": 4,
+    "submitted_on": "2026-10-26",
+    "by_role": "team_leader",
+    "not_met": 0,
+    "blank": true,
+    "note": "Blank template uploaded"
+  },
+  "actions": [],
+  "_actions_example": {
+    "module": "health_safety",
+    "source": "Week 3",
+    "finding": "What the tracker says was wrong",
+    "action": "What must be done",
+    "priority": "High",
+    "owner_role": "service_manager",
+    "identified": "2026-11-10",
+    "target": "2026-11-24",
+    "status": "In progress",
+    "next_step": "",
+    "evidence": ""
+  },
+  "maintenance": [],
+  "_maintenance_example": {
+    "issue": "Upstairs lighting",
+    "area": "Electrical",
+    "priority": "High",
+    "reported": "2026-11-01",
+    "target": "2026-11-15",
+    "who": "Landlord",
+    "status": "Open"
+  },
+  "trackers": {}
+}

@@ -13,16 +13,16 @@ export const ACCESS_HINT = {
 };
 
 export const ROLES = {
-  super_admin:     { label: "System admin",            group: "Head office", scope: "all",      desc: "Builds and runs the app (Zakir). Full control, including access and settings." },
-  director:        { label: "Director",                group: "Head office", scope: "all",      desc: "Director for the region (Mark). Sees everything, gets all alerts and the Monday report, can change settings." },
-  head_compliance: { label: "Compliance & QA lead",    group: "Head office", scope: "all",      desc: "Owns the trackers and the QA visits (Hamida). Manages checks, templates and rules; signs off." },
-  operations:      { label: "Operations & housing",    group: "Head office", scope: "all",      desc: "Property, maintenance and landlord liaison (Zara). Manages H&S, maintenance and occupancy." },
-  finance:         { label: "Finance",                 group: "Head office", scope: "all",      desc: "Finance team (Nafisa). Manages finance and occupancy; gets all alerts." },
+  super_admin:     { label: "System admin",            group: "Head office", scope: "all",      desc: "Runs the app. Full control, including access and settings." },
+  director:        { label: "Director",                group: "Head office", scope: "all",      desc: "Director for the region. Sees everything, gets all alerts and the Monday report, can change settings." },
+  head_compliance: { label: "Compliance & QA lead",    group: "Head office", scope: "all",      desc: "Owns the trackers and the QA visits. Manages checks, templates and rules; signs off." },
+  operations:      { label: "Operations & housing",    group: "Head office", scope: "all",      desc: "Property, maintenance and landlord liaison. Manages H&S, maintenance and occupancy." },
+  finance:         { label: "Finance",                 group: "Head office", scope: "all",      desc: "Finance team. Manages finance and occupancy; gets all alerts." },
   service_manager: { label: "Service manager",         group: "Home team",   scope: "assigned", desc: "Runs the home. Owns quarterly checks, signs off monthly ones, owns the home's actions." },
   deputy_manager:  { label: "Deputy manager",          group: "Home team",   scope: "assigned", desc: "Owns monthly checks and checks the weekly ones." },
   team_leader:     { label: "Team leader",             group: "Home team",   scope: "assigned", desc: "Owns weekly checks." },
   viewer:          { label: "Viewer (read only)",      group: "Other",       scope: "assigned", desc: "Read-only, e.g. an auditor or commissioner visit. No personal data modules." },
-  support_worker:  { label: "Support worker",          group: "Other",       scope: "none",     desc: "No access and never notified (Mark, 18 Nov 2026)." },
+  support_worker:  { label: "Support worker",          group: "Other",       scope: "none",     desc: "No access and never notified." },
 };
 export const ROLE_ORDER = Object.keys(ROLES);
 export const HEAD_OFFICE = ["super_admin", "director", "head_compliance", "operations", "finance"];
@@ -54,7 +54,7 @@ export const CAPABILITIES = {
   prioritise:   { label: "Make an action a priority (head office challenge)", roles: ["super_admin", "director", "head_compliance", "operations", "finance"] },
   rules_signoff:{ label: "Sign off compliance rules and timings", roles: ["head_compliance", "director"] },
   monday:       { label: "Receive the Monday report", roles: ["director", "head_compliance", "finance", "operations", "super_admin"] },
-  all_alerts:   { label: "Copied into every alert (Mark's rule)", roles: ["director", "head_compliance", "finance"] },
+  all_alerts:   { label: "Copied into every alert", roles: ["director", "head_compliance", "finance"] },
   personal:     { label: "See resident and staff references", roles: ["super_admin", "director", "head_compliance", "operations", "finance", "service_manager"] },
   export:       { label: "Download reports and review packs", roles: ["super_admin", "director", "head_compliance", "operations", "finance", "service_manager"] },
   audit_log:    { label: "See the activity log", roles: ["super_admin", "director", "head_compliance"] },

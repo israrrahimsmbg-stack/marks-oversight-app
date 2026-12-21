@@ -29,10 +29,10 @@ function renderNav(){
   const people = Object.values(S.users).filter(x => x.role !== "support_worker").sort((a,b) => QA.ROLE_ORDER.indexOf(a.role) - QA.ROLE_ORDER.indexOf(b.role) || a.name.localeCompare(b.name));
   const hf = myHomes();
   document.getElementById("demo").replaceChildren(...[
-    h("label",null, "View as (demo)", sel(people.map(x => [x.id, `${x.name} · ${roleLabel(x.role)}${QA.ROLES[x.role].scope === "assigned" ? " · " + (x.homes||[]).map(id => (S.homes[id]||{}).name).join(", ") : ""}`]), u.id, v => { S.session.userId = v; S.session.home = "all"; S.ui = null; save(); EV = null; go("#/dashboard"); render(); })),
+    h("label",null, "View as", sel(people.map(x => [x.id, `${x.name} · ${roleLabel(x.role)}${QA.ROLES[x.role].scope === "assigned" ? " · " + (x.homes||[]).map(id => (S.homes[id]||{}).name).join(", ") : ""}`]), u.id, v => { S.session.userId = v; S.session.home = "all"; S.ui = null; save(); EV = null; go("#/dashboard"); render(); })),
     hf.length > 1 ? h("label",null, "Homes", sel([["all","All my homes"], ...hf.map(x => [x.id, x.name])], S.session.home || "all", v => { S.session.home = v; save(); render(); })) : null,
-    h("label",null, "Today (demo)", h("input",{type:"date",value:today(),onchange:e => { S.session.today = e.target.value || null; save(); EV = null; render(); }}))].filter(Boolean));
-  document.getElementById("demosum").textContent = `Demo · viewing as ${u.name.split(" ")[0]} · ${dl(today())}`;
+    h("label",null, "Date", h("input",{type:"date",value:today(),onchange:e => { S.session.today = e.target.value || null; save(); EV = null; render(); }}))].filter(Boolean));
+  document.getElementById("demosum").textContent = `Viewing as ${u.name.split(" ")[0]} · ${dl(today())}`;
   const th = lsGet("esto-qa-theme") || "auto";
   document.getElementById("theme").replaceChildren(...[["auto","Auto"],["light","Light"],["dark","Dark"]].map(([k,l]) => h("button",{type:"button","aria-pressed":String(th === k),onclick:()=>{ lsSet("esto-qa-theme", k); applyTheme(); renderNav(); },text:l})));
 }
@@ -73,4 +73,4 @@ function render(){
 window.addEventListener("hashchange", () => { parseHash(); if (route.view !== "check") S.ui = null; render(); });
 document.getElementById("menu").addEventListener("click", () => document.querySelector(".app").classList.toggle("open"));
 document.querySelector(".app").addEventListener("click", e => { const app = document.querySelector(".app"); if (app.classList.contains("open") && !e.target.closest(".rail") && !e.target.closest("#menu")) app.classList.remove("open"); });
-applyTheme(); load(); parseHash(); render();
+applyTheme(); load(); parseHash(); render(); startSync();

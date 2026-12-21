@@ -1,6 +1,6 @@
 ---
 title: Current state
-last_reviewed: 2026-11-26
+last_reviewed: 2026-12-08
 review_every_days: 7
 ---
 
@@ -21,6 +21,13 @@ review_every_days: 7
   - tracker files register with a stray-copy flag
   - settings editable by Mark, Nafisa, Hamida and Zara's roles
 - New questions Q9 to Q11.
+
+## Update 2026-12-08: preview narrowed to Hall Close only
+
+- ZACK asked to see the app with Hall Close only, then add homes one by one. `config/homes.json` now picks which homes show (only Hall Close enabled); each home's real data goes in `data/homes/<id>.json` (template `_TEMPLATE.json`). Empty values fall back to sample data, and the Overview says which parts are real.
+- Preview: private artifact https://claude.ai/artifact/MWN2qAFNMptzPbTRZZVPWF (Hall Close only, sample records).
+- Hall Close real data now loaded from SharePoint (HomesCentral/Audits/CCC/Hall Close/Audits 2026 and South/CCC/Hall Close/Health & Safety Compliance Trackers) via the Microsoft 365 connector and `scripts/import/hall_close.py`. Still sample: care records, occupancy, QA audit, spot checks, manager reports, supervision.
+- Next: Hamida checks the mappings in docs/QA_APP.md 9.1; then the next home (Pendragon) gets its own data file.
 
 ## Update 2026-11-26: QA app preview built
 
@@ -66,3 +73,7 @@ review_every_days: 7
 - Hamida's tracker set for one house (still finishing occupancy tracker).
 - Mark's QA documents (he said he'd send them; maybe over the weekend or Monday).
 - ZACK: confirm which Operations app repo is live (AS-02); answer hosting/sign-in questions.
+
+
+## 8 Dec 2026 (later): Hall Close fully real
+Care records, occupancy, QA audits, spot checks, manager reports and supervision now come from Hall Close's trackers too. The preview shows no sample data. Mapping notes in docs/QA_APP.md 9.1 for Hamida to check. Next: ZACK to review PR #4 and pick the next home.

@@ -62,7 +62,8 @@ function viewDashboard(){
 
   return h("div",{class:"page"},
     phead(dlong(t), isHO ? "Overview" : `Hello, ${u.name.split(" ")[0]}`, isHO ? "What is not done, what is due, and what needs a decision, across the homes you can see. Tap any number or square to see the detail." : "Your checks and actions for the homes you work in. A check only counts as done when every question is answered and you press Submit."),
-    S.session.home === "all" && hs.some(x => x.status === "shadow") ? h("div",{class:"banner info"}, icon("eye",18), h("div",null, h("b",{text:"Shadow mode: "}), "Pendragon is running its checks, but alerts only go to the app builder and the compliance lead for a week while timings are tuned.")) : null,
+    dataBanner(hs),
+    S.session.home === "all" && hs.some(x => x.status === "shadow") ? h("div",{class:"banner info"}, icon("eye",18), h("div",null, h("b",{text:"Shadow mode: "}), `${hs.filter(x => x.status === "shadow").map(x => x.name).join(", ")} running its checks, but alerts only go to the app builder and the compliance lead for a week while timings are tuned.`)) : null,
     tiles,
     !isHO && myTodo.length ? card("Your checks", h("div",{class:"list"}, myTodo.slice(0,10).map(e => checkRow(e))), { raw:true, sub:"Oldest first. Outstanding checks are alerted every day until they are done." }) : null,
     !isHO && myActs.length ? card("Your actions", h("div",{class:"list"}, myActs.map(actionRow)), { raw:true }) : null,
@@ -241,7 +242,7 @@ function editAction(a, isNew){
     field("Finding", D("finding", h("input",{type:"text",value:a.finding || ""}))),
     field("What needs to happen", D("action", h("textarea",{text:a.action || "",style:"min-height:60px"}))),
     h("div",{class:"fgrid"}, field("Owner", owner), field("Identified", D("identified", h("input",{type:"date",value:a.identified || ""}))), field("Target date", D("target", h("input",{type:"date",value:a.target || ""})), "required"), field("Progress update due", D("updateDue", h("input",{type:"date",value:a.updateDue || ""})), "default: mid-point")),
-    h("div",{class:"fgrid"}, field("Next step", D("nextStep", h("input",{type:"text",value:a.nextStep || "",placeholder:"e.g. Zara meeting the landlord"})), "what happens next"), field("Next step by", D("nextStepDate", h("input",{type:"date",value:a.nextStepDate || ""})))),
+    h("div",{class:"fgrid"}, field("Next step", D("nextStep", h("input",{type:"text",value:a.nextStep || "",placeholder:"e.g. meeting the landlord on site"})), "what happens next"), field("Next step by", D("nextStepDate", h("input",{type:"date",value:a.nextStepDate || ""})))),
     h("div",{class:"fgrid"}, field("Status", statusSel), field("Evidence / reference", D("evidence", h("input",{type:"text",value:a.evidence || "",placeholder:"file name or link"})))),
     a.prioritisedBy ? h("div",{class:"banner"}, icon("flag",18), h("div",{text:`Made a priority by ${uname(a.prioritisedBy)} on ${dlong(a.prioritisedOn)}: ${a.prioritisedWhy}`})) : null,
     h("div",{class:"fgrid"}, field("On hold: reason", holdReason), field("On hold: review date", holdReview)),
@@ -294,7 +295,7 @@ function viewReport(){
       kpi("Actions overdue", rep.totals.overdueActions, "", rep.totals.overdueActions ? "void" : "occ", "flag", ()=>go("#/actions/overdue")),
       kpi("Coming up", rep.totals.dueSoonChecks + rep.totals.dueSoon, "checks and actions due in 7 days", "res", "clock", ()=>go("#/calendar")),
       kpi("In date", rep.totals.inDate, "done or in date", "occ", "check")),
-    h("div",{class:"banner info"}, icon("book",18), h("div",null, h("b",{text:"RAG for each home [UNVERIFIED]: "}), "Red when a 999 item (finance, medication, H&S, fire & certificates) is not done or out of date, or an action is 14 or more days over. Amber when anything else is outstanding, there are deficits, or an action is overdue or has no deadline. Green when nothing is.")),
+    h("div",{class:"banner info"}, icon("book",18), h("div",null, h("b",{text:"RAG for each home: "}), "Red when a 999 item (finance, medication, H&S, fire & certificates) is not done or out of date, or an action is 14 or more days over. Amber when anything else is outstanding, there are deficits, or an action is overdue or has no deadline. Green when nothing is.")),
     card(null, rep.rows.length ? rep.rows.map(r => h("div",{class:"report-home",id:"rh-" + r.home.id},
       h("h3",null, h("a",{href:"#/home/" + r.home.id, style:"color:inherit;text-decoration:none", text:r.home.name}), spill(RAGPILL[r.rag][0], RAGPILL[r.rag][1]), r.home.status === "shadow" ? h("span",{class:"pill p-ref",text:"shadow mode"}) : null, r.outstanding999 ? h("span",{class:"p999",text:r.outstanding999 + " × 999"}) : null, h("span",{class:"meta",style:"font-weight:500",text:`${r.inDate} in date`})),
       sec("Checks not done", r.outstanding.map(e => h("li",null, h("a",{href:"#/check/" + encodeURIComponent(e.check.id), text:checkTitle(e)}), ` · ${e.status.reason} · owner ${roleLabel(ownersOf(e).role)}`))),
@@ -319,8 +320,8 @@ function viewAlerts(){
   const list = fsel ? shown.filter(d => d.user.id === fsel) : shown;
   const KIND = { prioritised:["Priority","outstanding"], escalated:["Escalated","outstanding"], outstanding:["Outstanding","outstanding"], action_overdue:["Action overdue","pending"], action_update:["Update due","due_soon"], heads_up:["Heads-up","due_soon"] };
   return h("div",{class:"page"},
-    phead("Oversight", "Alerts", `The digest emails that go out on ${dlong(t)} at ${S.settings.digestTime}: one email per person, never one per check. Change the date in the demo panel to see other days.`, mineOnly ? null : [sel([["", "Everyone"], ...ds.map(d => [d.user.id, `${d.user.name} (${d.items.length})`])], fsel, v => { S.session.alertUser = v; save(); render(); })]),
-    h("div",{class:"banner info"}, icon("bell",18), h("div",null, "Alerts are only for checks that have ", h("b",{text:"not been done"}), ". A check done with 'not met' answers is not alerted: the manager follows it up and it shows in the Monday report. Support workers are never notified. Head office is copied ", h("b",{text: S.settings.headOfficeFrom === "first" ? "from the first alert (Mark's rule, 24 Nov)" : "only when escalated"}), ".")),
+    phead("Oversight", "Alerts", `The digest emails that go out on ${dlong(t)} at ${S.settings.digestTime}: one email per person, never one per check. Change the date (bottom left) to see other days.`, mineOnly ? null : [sel([["", "Everyone"], ...ds.map(d => [d.user.id, `${d.user.name} (${d.items.length})`])], fsel, v => { S.session.alertUser = v; save(); render(); })]),
+    h("div",{class:"banner info"}, icon("bell",18), h("div",null, "Alerts are only for checks that have ", h("b",{text:"not been done"}), ". A check done with 'not met' answers is not alerted: the manager follows it up and it shows in the Monday report. Support workers are never notified. Head office is copied ", h("b",{text: S.settings.headOfficeFrom === "first" ? "from the first alert" : "only when escalated"}), ".")),
     h("div",{class:"grid2"}, list.length ? list.map(d => card(`${d.user.name}`, h("div",{class:"list"}, d.items.map(it => h("div",{class:"li s-" + KIND[it.kind][1], style:"cursor:pointer", onclick:()=> it.checkId ? go("#/check/" + encodeURIComponent(it.checkId)) : it.ruleKey ? go(`#/home/${it.homeId}/${it.module}`) : openAction(it.actionId)},
         h("span",{class:"bar4"}), h("div",null, h("b",{text:`${S.homes[it.homeId].name} · ${it.title}`}), h("small",{text:`${it.reason} · why you: ${it.why.join(", ")}`})), h("div",{class:"r"}, it.priority === "999" ? h("span",{class:"p999",text:"999"}) : null, spill(KIND[it.kind][1], KIND[it.kind][0]))))), { raw:true, sub:`${roleLabel(d.user.role)} · ${d.user.email} · ${nplural(d.items.length, "item")}` })) : card(null, empty("No alerts go out on this day."))));
 }
@@ -342,4 +343,12 @@ function viewCalendar(){
   return h("div",{class:"page"},
     phead("My work", "Forward look", "What falls due, day by day: checks, actions, certificates and care record reviews. Owners get a heads-up before each due date.", [h("div",{class:"seg",role:"group"}, [7,14,21,30,90].map(n => h("button",{type:"button","aria-pressed":String(days === n),onclick:()=>{ S.session.ahead = n; save(); render(); },text:`${n} days`})))]),
     card(`Next ${days} days`, keys.length ? h("div",{class:"list"}, keys.map(k => [h("div",{class:"grouph",text:`${dlong(k)}${k === t ? " · today" : ""}`}), byDay[k].c.map(e => checkRow(e)), byDay[k].r.map(regRow), byDay[k].a.map(actionRow)])) : empty("Nothing due in this window."), { raw:true, sub:`${items.length} checks, ${regs.length} certificates or reviews and ${acts.length} actions due in the next ${days} days.` }));
+}
+
+/* Where each home's data comes from. */
+function dataBanner(hs){
+  const real = hs.filter(x => x.data && x.data.real.length);
+  if (!real.length) return null;
+  const asOf = real.map(x => x.data.asOf).filter(Boolean).sort()[0];
+  return h("div",{class:"banner info"}, icon("book",18), h("div",null, h("b",{text:"Data source: "}), `${real.map(x => x.name).join(", ")} trackers on SharePoint${asOf ? ", last read " + dl(asOf) : ""}.`));
 }

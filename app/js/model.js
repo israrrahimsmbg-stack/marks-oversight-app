@@ -90,7 +90,7 @@ function cellFor(homeId, moduleKey){
 }
 
 /* registers that are their own module (supervision & training) */
-function staffIssues(s, t){ const sup = diffD(s.supervision, t) > 56; const tr = Object.values(s.training).filter(d => d < t).length; return { sup, tr, n:(sup ? 1 : 0) + tr }; }
+function staffIssues(s, t){ const sup = !s.supervision || diffD(s.supervision, t) > 56; const tr = Object.values(s.training).filter(d => d < t).length; return { sup, tr, n:(sup ? 1 : 0) + tr }; }
 function registerIssues(homeId, key){
   const t = today();
   if (key === "supervision_training") return S.registers.staff.filter(s => s.homeId === homeId).reduce((n, s) => n + staffIssues(s, t).n, 0);
