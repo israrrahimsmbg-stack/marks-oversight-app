@@ -58,24 +58,24 @@
    "applicable": false
   },
   "fire_alarm_weekly_test": {
-   "last_done": "2026-11-23",
-   "source": "Hall Close Fire log 23.11.2026"
+   "last_done": "2026-12-15",
+   "source": "Hall Close Fire log 15.12.2026"
   },
   "emergency_lighting_monthly": {
-   "last_done": "2026-11-23",
-   "source": "Hall Close Fire log 23.11.2026"
+   "last_done": "2026-12-15",
+   "source": "Hall Close Fire log 15.12.2026"
   },
   "smoke_co_alarms": {
-   "last_done": "2026-11-23",
-   "source": "Hall Close Fire log 23.11.2026 (fire tracker marks CO checks 'needs attention')"
+   "last_done": "2026-12-15",
+   "source": "Hall Close Fire log 15.12.2026 (fire tracker marks CO checks 'needs attention')"
   },
   "fire_exit_check": {
-   "last_done": "2026-11-23",
-   "source": "Hall Close Fire log 23.11.2026 (fire doors)"
+   "last_done": "2026-12-15",
+   "source": "Hall Close Fire log 15.12.2026 (fire doors)"
   },
   "fire_drill": {
    "last_done": "2026-09-22",
-   "source": "Hall Close Fire log 23.11.2026"
+   "source": "Hall Close Fire log 15.12.2026"
   },
   "water_temperature_checks": {
    "last_done": null
@@ -3506,7 +3506,7 @@
  "maintenance": [
   {
    "issue": "Office door lock to be fixed and code to be changed",
-   "area": "Doors / security",
+   "area": "Security / doors",
    "priority": "High",
    "reported": "2026-09-09",
    "target": null,
@@ -3516,7 +3516,7 @@
   },
   {
    "issue": "Window glass broken, Contractor came out 11.09.2026 to board up window",
-   "area": "Doors / security",
+   "area": "Building / glazing",
    "priority": "High",
    "reported": null,
    "target": null,
@@ -3526,37 +3526,37 @@
   },
   {
    "issue": "Front door broken",
-   "area": "Doors / security",
+   "area": "Security / doors",
    "priority": "High",
    "reported": null,
+   "target": null,
+   "who": "Landlord (IronOak) / Esto Care",
+   "status": "Open",
+   "note": "In progress"
+  },
+  {
+   "issue": "Front door glass panels left, right panel broken",
+   "area": "Security / doors",
+   "priority": "High",
+   "reported": "2026-09-24",
    "target": null,
    "who": "Landlord (IronOak) / Esto Care",
    "status": "Completed",
    "note": "Completed"
   },
   {
-   "issue": "Front door glass panels left, right panel broken",
-   "area": "Doors / security",
-   "priority": "High",
-   "reported": "2026-09-24",
-   "target": null,
-   "who": "Landlord (IronOak) / Esto Care",
-   "status": "Open",
-   "note": "Open"
-  },
-  {
    "issue": "Socket switches not working near washing machine",
-   "area": "Electrical / lighting",
+   "area": "Electrical",
    "priority": "High",
    "reported": "2026-09-24",
    "target": null,
    "who": "Landlord (IronOak) / Esto Care",
-   "status": "Awaiting contractor",
-   "note": "Awaiting verification"
+   "status": "Completed",
+   "note": "Completed"
   },
   {
    "issue": "Kitchen light nearest door turning on",
-   "area": "Electrical / lighting",
+   "area": "Electrical",
    "priority": "High",
    "reported": "2026-09-24",
    "target": null,
@@ -3566,7 +3566,7 @@
   },
   {
    "issue": "A resident's Kitchen lights flickering flat number 6",
-   "area": "Electrical / lighting",
+   "area": "Electrical",
    "priority": "High",
    "reported": "2026-09-24",
    "target": null,
@@ -3576,7 +3576,7 @@
   },
   {
    "issue": "HC Living room sofas are broken at the footers",
-   "area": "Fixtures / furniture",
+   "area": "General maintenance",
    "priority": "Medium",
    "reported": "2026-09-30",
    "target": null,
@@ -3586,17 +3586,17 @@
   },
   {
    "issue": "Front doorbell not working",
-   "area": "Doors / security",
-   "priority": "Medium",
+   "area": "Security / doors",
+   "priority": "High",
    "reported": "2026-09-30",
    "target": null,
    "who": "Landlord (IronOak) / Esto Care",
-   "status": "Open",
-   "note": "Open"
+   "status": "Completed",
+   "note": "Completed"
   },
   {
    "issue": "Front door will not close, lock not connecting",
-   "area": "Doors / security",
+   "area": "Security / doors",
    "priority": "High",
    "reported": "2026-10-01",
    "target": null,
@@ -3606,37 +3606,37 @@
   },
   {
    "issue": "All plug sockets on L hand side of kitchen not working",
-   "area": "Electrical / lighting",
+   "area": "Electrical",
    "priority": "High",
    "reported": "2026-10-01",
    "target": null,
    "who": "Landlord (IronOak) / Esto Care",
-   "status": "Awaiting contractor",
-   "note": "Awaiting verification"
+   "status": "Completed",
+   "note": "Completed"
   },
   {
    "issue": "All lights not working upstairs",
-   "area": "Electrical / lighting",
+   "area": "Electrical",
    "priority": "High",
    "reported": "2026-11-04",
    "target": null,
    "who": "Landlord (IronOak) / Esto Care",
    "status": "Open",
-   "note": "Open"
+   "note": "Awaiting contractor"
   },
   {
    "issue": "Hot water not working in main bathroom and R04 shower",
-   "area": "Plumbing / heating",
+   "area": "Plumbing",
    "priority": "High",
    "reported": "2026-11-04",
    "target": null,
    "who": "Landlord (IronOak) / Esto Care",
-   "status": "Open",
-   "note": "Open"
+   "status": "Completed",
+   "note": "Completed"
   },
   {
    "issue": "Rubbish in garden to be cleared",
-   "area": "Grounds / waste",
+   "area": "General maintenance",
    "priority": "Medium",
    "reported": "2026-11-04",
    "target": null,
@@ -3646,7 +3646,7 @@
   },
   {
    "issue": "Blind in office to be fixed",
-   "area": "Fixtures / furniture",
+   "area": "General maintenance",
    "priority": "Medium",
    "reported": "2026-11-06",
    "target": null,
@@ -3656,7 +3656,7 @@
   },
   {
    "issue": "Notice board to be put up in office",
-   "area": "Fixtures / furniture",
+   "area": "General maintenance",
    "priority": "Medium",
    "reported": "2026-11-06",
    "target": null,
@@ -3666,8 +3666,8 @@
   },
   {
    "issue": "Annex tap very loose",
-   "area": "Plumbing / heating",
-   "priority": "High",
+   "area": "General maintenance",
+   "priority": "Medium",
    "reported": "2026-11-06",
    "target": null,
    "who": "Landlord (IronOak) / Esto Care",
@@ -3676,8 +3676,8 @@
   },
   {
    "issue": "Landline not receiving/outgoing calls/no signal",
-   "area": "Communications",
-   "priority": "High",
+   "area": "IT / telecoms",
+   "priority": "Medium",
    "reported": "2026-11-16",
    "target": null,
    "who": "Landlord (IronOak) / Esto Care",
@@ -3686,7 +3686,7 @@
   },
   {
    "issue": "Upstairs all bedroom/hallway lights not turning on",
-   "area": "Electrical / lighting",
+   "area": "Electrical",
    "priority": "High",
    "reported": "2026-11-16",
    "target": null,
@@ -3695,9 +3695,9 @@
    "note": "Open"
   },
   {
-   "issue": "Medication Cupboard door handle coming off hinges",
-   "area": "Doors / security",
-   "priority": "High",
+   "issue": "Medication Cupboard door handle coming off",
+   "area": "General maintenance",
+   "priority": "Medium",
    "reported": "2026-11-16",
    "target": null,
    "who": "Landlord (IronOak) / Esto Care",
@@ -3706,9 +3706,59 @@
   },
   {
    "issue": "Front door lock and frame sticking",
-   "area": "Doors / security",
+   "area": "Security / doors",
    "priority": "High",
    "reported": "2026-11-16",
+   "target": null,
+   "who": "Landlord (IronOak) / Esto Care",
+   "status": "Open",
+   "note": "Open"
+  },
+  {
+   "issue": "x1 light out in kitchen",
+   "area": "Electrical",
+   "priority": "Low",
+   "reported": "2026-12-16",
+   "target": null,
+   "who": "Landlord (IronOak) / Esto Care",
+   "status": "Open",
+   "note": "Open"
+  },
+  {
+   "issue": "x1 light out in laundry",
+   "area": "Electrical",
+   "priority": "Low",
+   "reported": "2026-12-16",
+   "target": null,
+   "who": "Landlord (IronOak) / Esto Care",
+   "status": "Open",
+   "note": "Open"
+  },
+  {
+   "issue": "Both lights out in downstairs toilet",
+   "area": "Electrical",
+   "priority": "High",
+   "reported": "2026-12-16",
+   "target": null,
+   "who": "Landlord (IronOak) / Esto Care",
+   "status": "Open",
+   "note": "Open"
+  },
+  {
+   "issue": "15B Boiler leaking after contractor serviced the other day",
+   "area": "Plumbing",
+   "priority": "High",
+   "reported": "2026-12-16",
+   "target": null,
+   "who": "Landlord (IronOak) / Esto Care",
+   "status": "Open",
+   "note": "Open"
+  },
+  {
+   "issue": "15B Radiators getting warm but not hot.",
+   "area": "Plumbing",
+   "priority": "Low",
+   "reported": "2026-12-16",
    "target": null,
    "who": "Landlord (IronOak) / Esto Care",
    "status": "Open",

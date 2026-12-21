@@ -161,7 +161,7 @@ out['care_records']=care
 out['staff']=[{"ref":"S%02d"%(i+1),"role":"Staff","supervision":None,"training":{}} for i in range(10)]
 # ---- maintenance
 for r in rows_with_header(wb('mnt.xlsx')['Maintenance Register'],'Reference'):
-  if not str(r['Reference']).startswith('HC-'): continue
+  if not str(r['Reference']).startswith(('HC-','MT-')): continue
   st=str(r['Status'] or 'Open')
   out['maintenance'].append({"issue":anon(r['Maintenance issue / defect']),"area":r.get('Category') or '',"priority":r['Priority'] or 'Medium',"reported":d(r['Reported date']),"target":d(r.get('Target date')),"who":"Landlord (IronOak) / Esto Care","status":st if st in('Open','Completed') else ('Awaiting contractor' if st=='Awaiting verification' else 'Open'),"note":st})
 # ---- fire log and certificates
@@ -176,19 +176,19 @@ def cert(key,*ids):
 cert('fire_alarm_service','HC-CERT-002'); cert('fire_risk_assessment','HC-CERT-005','HC-CERT-010'); cert('fire_extinguisher_service','HC-CERT-011')
 cert('gas_safety','HC-CERT-003','HC-CERT-004'); cert('eicr','HC-CERT-008'); cert('pat','HC-CERT-007'); cert('epc','HC-CERT-001','HC-CERT-009'); cert('legionella_risk_assessment','HC-CERT-012')
 FC['hmo_licence']={"applicable":False}
-# weekly fire log (South site, file of 23 Nov 2026)
+# weekly fire log (latest file: 15 Dec 2026, HomesCentral Archive/Fire Drill 2026/Weekly)
 F=wb('flog.xlsx')
 def last(sheet):
   m=None
   for row in F[sheet].iter_rows(values_only=True):
     for v in row:
-      if isinstance(v,datetime.datetime) and v.year>=2026 and v.date()<=datetime.date(2026,12,8): m=max(m,v) if m else v
+      if isinstance(v,datetime.datetime) and v.year>=2026 and v.date()<=datetime.date.today(): m=max(m,v) if m else v
   return d(m)
-FC['fire_alarm_weekly_test']={"last_done":last('Fire Alarm'),"source":"Hall Close Fire log 23.11.2026"}
-FC['emergency_lighting_monthly']={"last_done":last('Emergency Lighting'),"source":"Hall Close Fire log 23.11.2026"}
-FC['smoke_co_alarms']={"last_done":last('Carbon Monoxide '),"source":"Hall Close Fire log 23.11.2026 (fire tracker marks CO checks 'needs attention')"}
-FC['fire_exit_check']={"last_done":last('Fire Door '),"source":"Hall Close Fire log 23.11.2026 (fire doors)"}
-FC['fire_drill']={"last_done":"2026-09-22","source":"Hall Close Fire log 23.11.2026"}
+FC['fire_alarm_weekly_test']={"last_done":last('Fire Alarm'),"source":"Hall Close Fire log 15.12.2026"}
+FC['emergency_lighting_monthly']={"last_done":last('Emergency Lighting'),"source":"Hall Close Fire log 15.12.2026"}
+FC['smoke_co_alarms']={"last_done":last('Carbon Monoxide '),"source":"Hall Close Fire log 15.12.2026 (fire tracker marks CO checks 'needs attention')"}
+FC['fire_exit_check']={"last_done":last('Fire Door '),"source":"Hall Close Fire log 15.12.2026 (fire doors)"}
+FC['fire_drill']={"last_done":"2026-09-22","source":"Hall Close Fire log 15.12.2026"}
 FC['water_temperature_checks']={"last_done":None}
 FC['loler_hoist']={"last_done":None}
 out['trackers']={
